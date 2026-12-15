@@ -1,8 +1,5 @@
 name: Public data integration probe
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/live-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +27,7 @@ jobs:
           print('Report periods:',len(d['covered_periods']))
           PY
       - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
         with:
           name: market-probe
           path: ${{ runner.temp }}/market.json

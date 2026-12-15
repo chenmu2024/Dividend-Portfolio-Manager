@@ -24,12 +24,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_engine test_analytics_v5 test_probe_sources test_probe_financials test_local_probe_cache
+      - run: python -m unittest -v test_engine test_analytics_v5 test_probe_sources test_probe_financials test_local_probe_cache test_research_report
       - run: node --check research_v4.js
       - run: node test_frontend.js
       - run: node test_special.js
   live:
-    if: github.event_name == 'workflow_dispatch' && inputs.live
+    if: github.event_name == 'workflow_dispatch' && inputs.live && github.event.repository.private == true
     needs: regression
     runs-on: ubuntu-latest
     timeout-minutes: 20

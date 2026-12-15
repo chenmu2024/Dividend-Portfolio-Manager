@@ -1,8 +1,5 @@
 name: Source follow-up
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/source-followup.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +21,7 @@ jobs:
           path: probe-data
       - run: python report_bao_probe.py probe-data/probe.json valuation-probe.json
       - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
         with:
           name: valuation-probe
           path: valuation-probe.json
@@ -39,6 +37,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -u probe_sources.py sina-stock --out "$RUNNER_TEMP/probe.json"
       - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
         with:
           name: probe-sina-stock-revised
           path: ${{ runner.temp }}/probe.json

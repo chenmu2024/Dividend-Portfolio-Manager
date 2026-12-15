@@ -1,0 +1,25 @@
+name: Research coverage report
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/research-coverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: valuation-probe
+          run-id: 49512137792
+          github-token: ${{ github.token }}
+          path: research-input
+      - run: python research_report.py research-input/valuation-probe.json

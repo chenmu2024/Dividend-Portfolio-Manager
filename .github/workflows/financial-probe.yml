@@ -1,8 +1,5 @@
 name: BaoStock financial acceptance
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/financial-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +16,7 @@ jobs:
       - run: pip install baostock tzdata
       - run: python -u probe_financials.py --out "$RUNNER_TEMP/financial-probe.json"
       - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
         with:
           name: financial-probe
           path: ${{ runner.temp }}/financial-probe.json
