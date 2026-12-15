@@ -1,0 +1,27 @@
+name: ETF monthly strategy research
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/strategy-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_strategy_v58
+      - run: pip install -r requirements.txt
+      - run: python -u etf_nav_probe.py --codes 512890 510300 511010 --out "$RUNNER_TEMP/etf-probe.json"
+      - run: python strategy_v58.py "$RUNNER_TEMP/etf-probe.json" --out "$RUNNER_TEMP/strategy-report.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
+        with:
+          name: strategy-research
+          path: ${{ runner.temp }}/strategy-report.json
+          retention-days: 3

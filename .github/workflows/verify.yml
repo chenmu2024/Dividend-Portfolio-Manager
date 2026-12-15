@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_engine test_analytics_v5 test_probe_sources test_probe_financials test_local_probe_cache test_research_report test_etf_nav_probe
+      - run: python -m unittest -v test_engine test_analytics_v5 test_probe_sources test_probe_financials test_local_probe_cache test_research_report test_etf_nav_probe test_strategy_v58
       - run: node --check research_v4.js
       - run: node test_frontend.js
       - run: node test_special.js
