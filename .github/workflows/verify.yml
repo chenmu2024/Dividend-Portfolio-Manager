@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest -v test_engine
       - run: node --check research_v4.js
+      - run: node test_frontend.js
+      - run: node test_special.js
   live:
     if: github.event_name == 'workflow_dispatch' && inputs.live
     needs: regression

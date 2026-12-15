@@ -6,3 +6,4 @@ portfolio-*.csv
 /private/
 /.env
 .env.*
+special_fixture.json

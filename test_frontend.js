@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');const source=html.slice(html.indexOf('function marketValidate('),html.indexOf('function research()'));
+const ctx=vm.createContext({today:()=> '2026-12-15',dateOK:s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s,finite:Number.isFinite,market:null});vm.runInContext(source,ctx);
+const years=[2021,2022,2023,2024,2025];const stock={kind:'stock',code:'600900',name:'测试企业',price:10,pe:9,pb:1,annual_years:years.slice(0,4),dividend_years:years,dividend_events:years.map((y,i)=>({period:String(y)+(i===4?'0630':'1231'),ex_date:i===4?'2025-08-01':`${y+1}-06-01`,raw_cash_ratio:1})),financial:[2023,2024,2025].map(y=>({year:y,profit:100,roe:10,ocfps:1,industry:'制造',announced:`${y+1}-04-01`})),debt_ratio:50};
+const base={schema:2,mode:'fixture',source:'TEST ONLY',fetched_date:'2026-12-15',report_years:years,covered_periods:years.flatMap(y=>['0331','0630','0930','1231'].map(m=>String(y)+m)),financial_year:2025,rows:[stock]};
+let count=0;const test=(name,fn)=>{fn();count++;console.log('PASS',name)};
+ctx.market=ctx.marketValidate(base);
+test('valid V3',()=>assert.equal(ctx.market.rows.length,1));
+test('interim-only final year counts',()=>assert.equal(ctx.streak(stock),5));
+test('general financial pass',()=>assert.equal(ctx.quality(stock).key,'pass'));
+test('bank manual review',()=>{let s=structuredClone(stock);s.financial[2].industry='银行';assert.equal(ctx.quality(s).key,'review')});
+test('missing profit review',()=>{let s=structuredClone(stock);s.financial[2].profit=null;assert.equal(ctx.quality(s).key,'review')});
+test('negative cashflow warning',()=>{let s=structuredClone(stock);s.financial[1].ocfps=-1;assert.equal(ctx.quality(s).key,'warn')});
+test('high debt warning',()=>assert.equal(ctx.quality({...stock,debt_ratio:80}).key,'warn'));
+test('duplicate event rejected',()=>{let d=structuredClone(base);d.rows[0].dividend_events.push(d.rows[0].dividend_events[0]);assert.throws(()=>ctx.marketValidate(d))});
+test('missing period rejected',()=>{let d=structuredClone(base);d.covered_periods.pop();assert.throws(()=>ctx.marketValidate(d))});
+test('legacy V2 imports but not quality pass',()=>{let d={schema:1,mode:'fixture',source:'TEST',fetched_date:'2026-12-15',report_years:years,rows:[{kind:'stock',code:'600900',name:'测试',price:10,pe:9,pb:1,annual_years:years}]};ctx.market=ctx.marketValidate(d);assert.equal(ctx.streak(d.rows[0]),5);assert.equal(ctx.quality(d.rows[0]).key,'review')});
+console.log(`${count} frontend logic tests passed`);

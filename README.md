@@ -8,13 +8,13 @@
 - 未取得真实全市场快照；在线数据、单位及财报覆盖率尚待验收。
 - 不将合成数据当行情，不将研究筛选作为买入指令。
 - 不上传个人持仓、券商信息、交易记录或私人备份。
-- 当前仓库迁移尚未完成全部原始测试文件。自动定时更新仅在真实数据联调通过后启用。
+- V4 核心源码及 33 项逻辑测试已迁入仓库；浏览器测试文件尚待迁移。自动定时更新仅在真实数据联调通过后启用。
 
 ## 本地公开数据更新
 Python 3.11+：安装 requirements.txt，运行 python update_market.py，再在公开数据筛选页面导入 data/market.json。默认十个已过结算观察期的财年；保留分红原始比例，未确认单位不转换每股分红。报告期之外特别分红、复权及历史时点数据尚不完整。
 
 ## 开发与验收
-运行 python -m unittest -v test_engine。
-后续：补齐前端回归测试、在线行情验收、历史估值、ETF 穿透、回测与每月自动维护。使用私有仓库并控制 Actions 免费额度；不启用付费服务。
+运行 python -m unittest -v test_engine、node test_frontend.js、node test_special.js。
+后续：补齐浏览器回归测试、在线行情验收、历史估值、ETF 穿透、回测与每月自动维护。使用私有仓库并控制 Actions 免费额度；不启用付费服务。
 
 数据接口：https://github.com/akfamily/akshare
