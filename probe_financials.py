@@ -16,7 +16,7 @@ def num(s):
 
 def dividend_rows(rows, code, year, asof):
     """Pay-calendar observations, not fiscal-year DPS; missing pay date is unconfirmed."""
-    result=[];seen=set()
+    result=[];seen={}
     for r in rows:
         if r['code']!=code:raise ValueError('Dividend symbol mismatch')
         pay=valid_date(r['dividPayDate'])
@@ -24,8 +24,10 @@ def dividend_rows(rows, code, year, asof):
         if not pay or pay.year!=year or pay>asof or dps is None or dps<=0:continue
         ex=valid_date(r.get('dividOperateDate'))
         key=(pay.isoformat(),ex.isoformat() if ex else None)
-        if key in seen:raise ValueError('Ambiguous duplicate cash event')
-        seen.add(key)
+        if key in seen:
+            if seen[key]==r:continue  # Exact upstream duplicate only.
+            raise ValueError('Ambiguous duplicate cash event')
+        seen[key]=r
         result.append({'pay_date':key[0],'ex_date':key[1],'cash_per_share_before_tax':dps,'raw':r})
     return result
 
@@ -49,10 +51,13 @@ def collect(bs, asof, pause=.5):
         return rows
     # Separate calendar payment years from completed financial years.
     years=list(range(asof.year-3,asof.year))
-    basic=call(bs.query_stock_basic,['code','code_name','ipoDate','outDate','type','status'])
+    basic=[]
+    for code in SYMBOLS:
+        rows=call(bs.query_stock_basic,['code','code_name','ipoDate','outDate','type','status'],code=code)
+        if len(rows)!=1 or rows[0]['code']!=code:raise ValueError('Unexpected security master sample')
+        basic.extend(rows)
     stocks={r['code']:r for r in basic}
-    if len(stocks)!=len(basic) or len(basic)<3000:raise ValueError('Unexpected security master coverage')
-    print('SECURITY MASTER:',len(basic),'records',flush=True)
+    print('SECURITY MASTER SAMPLE:',len(basic),'records',flush=True)
     result=[]
     for code in SYMBOLS:
         if code not in stocks:raise ValueError('Missing research symbol')
@@ -60,7 +65,14 @@ def collect(bs, asof, pause=.5):
         for year in years:
             dr=call(bs.query_dividend_data,['code','dividPayDate','dividCashPsBeforeTax','dividOperateDate'],code=code,year=str(year),yearType='operate')
             # operate year is ex-date year, not necessarily pay year; preserve all raw rows.
-            item['dividends'].append({'operate_year':year,'raw':dr,'same_year_paid_events':dividend_rows(dr,code,year,asof)})
+            try:
+                events=dividend_rows(dr,code,year,asof)
+                issue=None
+            except ValueError as exc:
+                # Preserve all raw rows; do not count ambiguous payments.
+                events=[]; issue=str(exc)
+                print('DIVIDEND REVIEW:',code,year,issue,flush=True)
+            item['dividends'].append({'operate_year':year,'raw':dr,'same_year_paid_events':events,'issue':issue})
             f={'year':year}
             for key,fn,fields in [
                 ('profit',bs.query_profit_data,['netProfit','roeAvg','epsTTM']),

@@ -59,6 +59,9 @@ def report(valuations, financial=None):
             if not row['financial_observed']:row['missing'].append('近三年财务字段不全')
             event_keys=set()
             for group in f['dividends']:
+                if group.get('issue'):
+                    if group['same_year_paid_events']:raise ValueError('Unresolved group contains accepted events')
+                    row['missing'].append('分红事件冲突：'+str(group['operate_year']))
                 for event in group['same_year_paid_events']:
                     pay=date(event['pay_date'])
                     key=(event['pay_date'],event.get('ex_date'))

@@ -28,6 +28,12 @@ class Tests(unittest.TestCase):
     def test_duplicate_event(self):
         f=fdata();f['rows'][0]['dividends'][0]['same_year_paid_events']*=2
         with self.assertRaises(ValueError):report(V,f)
+    def test_unresolved_group(self):
+        f=fdata();g=f['rows'][0]['dividends'][0];g['issue']='duplicate conflict';g['same_year_paid_events']=[]
+        result=report(V,f)['rows'][0]
+        self.assertEqual(result['observed_cash_events'],2)
+        self.assertIn('分红事件冲突：2023',result['missing'])
+        self.assertIsNone(result['score'])
     def test_unverified_rank(self):
         v=deepcopy(V);v['rows'][0]['pe_ttm_percentile']=None
         self.assertEqual(report(v)['valuation_observed_count'],0)

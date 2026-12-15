@@ -1,0 +1,34 @@
+name: Financial sample conflict follow-up
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/financial-followup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_probe_financials test_research_report
+      - run: pip install baostock tzdata
+      - uses: actions/download-artifact@v4
+        with:
+          name: valuation-probe
+          run-id: 49512137792
+          github-token: ${{ github.token }}
+          path: research-input
+      - run: python -u probe_financials.py --out "$RUNNER_TEMP/financial-probe.json"
+      - run: python research_report.py research-input/valuation-probe.json --financial "$RUNNER_TEMP/financial-probe.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
+        with:
+          name: financial-probe
+          path: ${{ runner.temp }}/financial-probe.json
+          retention-days: 3

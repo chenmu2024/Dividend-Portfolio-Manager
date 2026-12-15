@@ -8,8 +8,9 @@ class Tests(unittest.TestCase):
     def test_cash_per_share(self):self.assertEqual(dividend_rows([dividend()],C,2025,ASOF)[0]['cash_per_share_before_tax'],.8)
     def test_missing_payment_not_confirmed(self):self.assertEqual(dividend_rows([dividend(dividPayDate='')],C,2025,ASOF),[])
     def test_payment_year_boundary(self):self.assertEqual(dividend_rows([dividend(dividPayDate='2026-01-01')],C,2025,ASOF),[])
-    def test_duplicate(self):
-        with self.assertRaises(ValueError):dividend_rows([dividend(),dividend()],C,2025,ASOF)
+    def test_exact_duplicate(self):self.assertEqual(len(dividend_rows([dividend(),dividend()],C,2025,ASOF)),1)
+    def test_conflicting_duplicate(self):
+        with self.assertRaises(ValueError):dividend_rows([dividend(),dividend(dividCashPsBeforeTax='0.9')],C,2025,ASOF)
     def test_future_announcement(self):self.assertIsNone(annual_row([financial(pubDate='2027-01-01')],C,2025,ASOF,['roeAvg']))
     def test_missing_financial_value(self):self.assertIsNone(annual_row([financial(roeAvg='')],C,2025,ASOF,['roeAvg'])['values']['roeAvg'])
     def test_report_mismatch(self):
