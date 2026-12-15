@@ -20,4 +20,11 @@ test('malformed backtest rejected',()=>assert.throws(()=>v.validate({...b,month_
 const o={mode:'fixture',source:'TEST ONLY',asof:day,pairs:[{a:'A',b:'B',coverage_a:.6,coverage_b:.6,disclosed_overlap:.3}],largest_positions:[['x',.1]],industry_exposure:{bank:.1},known_equity_exposure:.1,unclassified_portfolio_weight:.9};
 test('overlap accepted',()=>assert.equal(v.validate(o,day),'overlap'));
 test('impossible overlap rejected',()=>{const d=structuredClone(o);d.pairs[0].disclosed_overlap=.7;assert.throws(()=>v.validate(d,day))});
+const inc={status:'provisional_cash_income',source:'SYNTHETIC TEST',start:'2025-12-01',end:'2026-11-30',basis:'ex_date_gross_cash_per_current_unit_over_end_nav',capital:1000000,monthly_goal:10000,rows:[{code:'512890',nav_date:'2026-11-30',nav:1,cash_per_unit:0,events:0,cash_yield_nav:0}],scenarios:[{allocation:'red',cash_yield:0,annual_cash:0,monthly_equivalent:0,goal_capital:null,cuts:[{cut:.2,annual_cash:0,goal_capital:null}]}]};
+test('income accepts zero yield without fake target capital',()=>assert.equal(v.validate(inc,day),'income'));
+test('income rejects invented capital at zero yield',()=>{const d=structuredClone(inc);d.scenarios[0].goal_capital=1000000;assert.throws(()=>v.validate(d,day))});
+test('income rejects mismatched cash yield',()=>{const d=structuredClone(inc);d.rows[0].cash_yield_nav=.04;assert.throws(()=>v.validate(d,day))});
+const st={status:'provisional_strategy_research',source:'SYNTHETIC TEST',start:'2026-01',end:'2026-11',months:11,initial:0,monthly_contribution:5000,strategies:[{allocation:'70_30',policy:'gap',fee_rate:.001,invested:55000,final_value:60000,profit:5000,fees:55,sell_rebalances:0,month_end_max_drawdown:-.1,annualized_time_weighted_return:null}],cost_sensitivity_70_30_annual:[]};
+test('strategy report accepted',()=>assert.equal(v.validate(st,day),'strategy'));
+test('strategy rejects unequal contributions',()=>{const d=structuredClone(st);d.strategies[0].invested=1;assert.throws(()=>v.validate(d,day))});
 console.log(count+' V5 report tests passed');
