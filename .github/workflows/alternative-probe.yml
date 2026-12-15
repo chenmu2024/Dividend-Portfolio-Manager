@@ -1,0 +1,31 @@
+name: Independent source validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/alternative-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        source: [bao, sina-stock, sina-etf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if [ "${{ matrix.source }}" = bao ]; then pip install baostock tzdata; else pip install -r requirements.txt; fi
+      - run: python -u probe_sources.py "${{ matrix.source }}" --out "$RUNNER_TEMP/probe.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-${{ matrix.source }}
+          path: ${{ runner.temp }}/probe.json
+          retention-days: 3
+          if-no-files-found: error
