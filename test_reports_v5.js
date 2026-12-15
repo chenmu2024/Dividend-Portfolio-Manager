@@ -1,7 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const h=fs.readFileSync('index.html','utf8'),a=h.indexOf('// V5 REPORT CORE BEGIN'),b=h.indexOf('// V5 REPORT CORE END');
-assert(a>=0&&b>a);
-const ctx=vm.createContext({});vm.runInContext(h.slice(a,b)+'\nthis.api=ResearchReports;',ctx);
+const h=fs.readFileSync('index.html','utf8'),a=h.indexOf('// V5 REPORT CORE BEGIN'),end=h.indexOf('// V5 REPORT CORE END');
+assert(a>=0&&end>a);
+for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+const ctx=vm.createContext({});vm.runInContext(h.slice(a,end)+'\nthis.api=ResearchReports;',ctx);
 const v=ctx.api,day='2026-12-15',base={status:'research_probe_only',source:'TEST ONLY',rows:[{code:'sh.600900',date:'2026-11-30',pe_ttm:10,pb_mrq:2,pe_ttm_percentile:.8,pb_mrq_percentile:.5}]};
 let count=0;const test=(name,fn)=>{fn();count++;console.log('PASS',name)};
 test('valuation accepted',()=>assert.equal(v.validate(base,day),'valuation'));
