@@ -16,15 +16,34 @@ def iso(x):
 def records(frame,required):
     if not set(required).issubset(frame.columns):raise ValueError('Missing columns: '+str(list(frame.columns)))
     return frame.to_dict('records')
+def cash_amount(row):
+    """Numeric values in 每10份分红 are yuan per ten units, not per unit."""
+    vals=[]
+    for field,divisor,pattern in [
+        ('每份分红',1,r'\s*每份派现金\s*([0-9]+(?:\.[0-9]+)?)\s*元\s*'),
+        ('每10份分红',10,r'\s*(?:每10份派现金\s*)?([0-9]+(?:\.[0-9]+)?)\s*(?:元)?\s*')]:
+        if field not in row:continue
+        value=row[field]
+        if isinstance(value,bool):raise ValueError('Invalid dividend amount')
+        if divisor==10:
+            m=re.fullmatch(pattern,str(value))
+            amount=float(m.group(1))/10 if m else None
+        else:
+            m=re.fullmatch(pattern,str(value))
+            amount=float(m.group(1)) if m else None
+        if amount is None or not math.isfinite(amount) or amount<=0:
+            raise ValueError('Unrecognized dividend unit or amount: '+field)
+        vals.append(amount)
+    if not vals or any(not math.isclose(v,vals[0],rel_tol=1e-9,abs_tol=1e-12) for v in vals):
+        raise ValueError('Missing or conflicting dividend units')
+    return vals[0]
 def cash_events(rows,asof):
     out={}
     for r in rows:
         day=iso(r['除息日'])
-        m=re.fullmatch(r'\s*每份派现金\s*([0-9]+(?:\.[0-9]+)?)\s*元\s*',str(r['每份分红']))
-        if not m:raise ValueError('Unrecognized per-unit dividend wording')
-        amount=float(m.group(1))
         if day>asof:continue
-        if day in out or amount<=0:raise ValueError('Ambiguous cash event')
+        amount=cash_amount(r)
+        if day in out:raise ValueError('Ambiguous cash event')
         out[day]=amount
     return out
 def compute(rows, events, asof, split_present=False):
@@ -68,7 +87,7 @@ def collect(ak,code,asof):
     splits=ak.fund_open_fund_info_em(symbol=code,indicator='拆分详情')
     print('SPLITS',code,len(splits),list(splits.columns),flush=True)
     # Empty table alone does not establish no corporate actions: use provider observation only.
-    events=cash_events(records(dividends,['除息日','每份分红']) if len(dividends) else [],asof)
+    events=cash_events(records(dividends,['除息日']) if len(dividends) else [],asof)
     result=compute(records(nav,['净值日期','单位净值','日增长率']),events,asof,len(splits)>0)
     result['code']=code;return result
 def combined(funds,asof):
@@ -88,10 +107,10 @@ def combined(funds,asof):
         out.append({'name':name,**{k:r[k] for k in ('final_value','annualized_time_weighted_return','month_end_max_drawdown')}})
     return {'status':'provisional_provider_backtest','start':keys[0],'end':keys[-1],'months':len(keys),'results':out}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--codes',nargs='+',choices=CODES,default=list(CODES));a=p.parse_args()
     import akshare as ak
     asof=today();funds={};issues={}
-    for code in CODES:
+    for code in dict.fromkeys(a.codes):
         try:funds[code]=collect(ak,code,asof);print('RECONCILED',code,funds[code]['nav_count'],'monthly',len(funds[code]['monthly']),flush=True)
         except Exception as exc:
             issues[code]=f'{type(exc).__name__}: {exc}'
@@ -102,4 +121,5 @@ def main():
     a.out.write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8')
     # Log only coverage and derived aggregate metrics, never raw source history.
     print('ETF SUMMARY',json.dumps({'accepted':list(funds),'issues':issues,'backtest':result['backtest']},ensure_ascii=False,allow_nan=False),flush=True)
+    if not funds:raise SystemExit('No reconciled ETF series; acceptance failed')
 if __name__=='__main__':main()

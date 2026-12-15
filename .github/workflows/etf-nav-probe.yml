@@ -1,8 +1,5 @@
 name: ETF NAV acceptance
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/etf-nav-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read

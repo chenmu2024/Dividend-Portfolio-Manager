@@ -7,6 +7,14 @@ def rows():
 class Tests(unittest.TestCase):
     def test_cash_wording(self):
         self.assertEqual(cash_events([{'除息日':'2025-04-01','每份分红':'每份派现金0.05元'}],ASOF),{dt.date(2025,4,1):.05})
+    def test_per_ten_numeric(self):
+        self.assertAlmostEqual(cash_events([{'除息日':'2025-04-01','每10份分红':.35}],ASOF)[dt.date(2025,4,1)],.035)
+    def test_per_ten_string(self):
+        self.assertAlmostEqual(cash_events([{'除息日':'2025-04-01','每10份分红':'每10份派现金0.35元'}],ASOF)[dt.date(2025,4,1)],.035)
+    def test_conflicting_fields(self):
+        with self.assertRaises(ValueError):cash_events([{'除息日':'2025-04-01','每10份分红':.35,'每份分红':'每份派现金0.35元'}],ASOF)
+    def test_unknown_per_ten_wording(self):
+        with self.assertRaises(ValueError):cash_events([{'除息日':'2025-04-01','每10份分红':'每份派现金0.35元'}],ASOF)
     def test_wrong_unit(self):
         with self.assertRaises(ValueError):cash_events([{'除息日':'2025-04-01','每份分红':'每10份派0.05元'}],ASOF)
     def test_duplicate_cash(self):
