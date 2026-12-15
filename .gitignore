@@ -1,0 +1,8 @@
+__pycache__/
+*.tmp
+.venv/
+portfolio-*.json
+portfolio-*.csv
+/private/
+/.env
+.env.*

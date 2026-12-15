@@ -1,0 +1,46 @@
+name: V4 verification
+on:
+  push:
+    paths:
+      - 'index.html'
+      - '*.py'
+      - '*.js'
+      - 'requirements.txt'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Run public market data integration (no repository write)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_engine
+      - run: node --check research_v4.js
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python update_market.py --out "$RUNNER_TEMP/market.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-validation
+          path: ${{ runner.temp }}/market.json
+          retention-days: 3
+          if-no-files-found: error
