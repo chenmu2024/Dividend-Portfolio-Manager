@@ -1,0 +1,26 @@
+name: Historical cash income research
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/income-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_income_v59
+      - run: pip install -r requirements.txt
+      - run: python -u income_v59.py --out "$RUNNER_TEMP/income-report.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
+        with:
+          name: income-research
+          path: ${{ runner.temp }}/income-report.json
+          retention-days: 3
