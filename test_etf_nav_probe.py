@@ -1,0 +1,32 @@
+import datetime as dt, unittest
+from etf_nav_probe import cash_events,compute
+ASOF=dt.date(2026,12,15)
+def rows():
+    start=dt.date(2025,1,1)
+    return [{'净值日期':(start+dt.timedelta(days=i)).isoformat(),'单位净值':1.,'日增长率':0.} for i in range(300)]
+class Tests(unittest.TestCase):
+    def test_cash_wording(self):
+        self.assertEqual(cash_events([{'除息日':'2025-04-01','每份分红':'每份派现金0.05元'}],ASOF),{dt.date(2025,4,1):.05})
+    def test_wrong_unit(self):
+        with self.assertRaises(ValueError):cash_events([{'除息日':'2025-04-01','每份分红':'每10份派0.05元'}],ASOF)
+    def test_duplicate_cash(self):
+        r={'除息日':'2025-04-01','每份分红':'每份派现金0.05元'}
+        with self.assertRaises(ValueError):cash_events([r,r],ASOF)
+    def test_cash_neutral(self):
+        r=rows()
+        for x in r[10:]:x['单位净值']=.95
+        out=compute(r,{dt.date(2025,1,11):.05},ASOF)
+        self.assertEqual(out['status'],'provider_reconciled_proxy')
+        self.assertTrue(all(x['return']==0 for x in out['monthly']))
+    def test_unexplained_drop(self):
+        r=rows();r[10]['单位净值']=.95
+        with self.assertRaises(ValueError):compute(r,{},ASOF)
+    def test_split(self):
+        with self.assertRaises(ValueError):compute(rows(),{},ASOF,True)
+    def test_missing_growth(self):
+        r=rows();r[4]['日增长率']=None
+        with self.assertRaises(ValueError):compute(r,{},ASOF)
+    def test_duplicate_date(self):
+        r=rows();r.append(r[0])
+        with self.assertRaises(ValueError):compute(r,{},ASOF)
+if __name__=='__main__':unittest.main()
