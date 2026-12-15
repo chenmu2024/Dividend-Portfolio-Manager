@@ -25,3 +25,6 @@ Python 3.11+：安装 requirements.txt，运行 python update_market.py，再在
 
 ## V5.2
 新浪股票基础行情 5581 条、ETF 359 条，BaoStock 五只股票历史估值小样本已通过真实接口验收。仍不是完整市场快照。新增财务接口验证和[本地研究数据缓存](docs/local-data-cache.md)，不公开提交原始行情或私人持仓。正式月度运行暂不启用。
+
+## V5.5 浏览器研究报告
+独立 index.html 新增 V5研究报告页，可本地导入 valuation-probe、research_report、ETF验收及 analytics_v5 的 overlap/backtest JSON。报告只在当前会话显示，未独立验证的结果不会转成真实个人持仓或买入指令。导入验证及回归测试已加入 CI；完整浏览器验收待完成。

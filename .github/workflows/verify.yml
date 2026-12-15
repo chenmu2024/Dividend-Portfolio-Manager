@@ -28,6 +28,7 @@ jobs:
       - run: node --check research_v4.js
       - run: node test_frontend.js
       - run: node test_special.js
+      - run: node test_reports_v5.js
   live:
     if: github.event_name == 'workflow_dispatch' && inputs.live && github.event.repository.private == true
     needs: regression
