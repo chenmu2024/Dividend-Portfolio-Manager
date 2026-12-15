@@ -1,0 +1,26 @@
+name: BaoStock financial acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/financial-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_probe_financials
+      - run: pip install baostock tzdata
+      - run: python -u probe_financials.py --out "$RUNNER_TEMP/financial-probe.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: financial-probe
+          path: ${{ runner.temp }}/financial-probe.json
+          retention-days: 3
+          if-no-files-found: error
