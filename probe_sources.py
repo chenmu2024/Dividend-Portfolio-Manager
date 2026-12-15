@@ -38,7 +38,7 @@ def normalize_sina(frame, kind):
 
 def sina(kind):
     import akshare as ak
-    fn=ak.stock_zh_a_spot if kind=='stock' else ak.fund_etf_category_sina
+    fn=ak.stock_zh_a_spot_sina if kind=='stock' else ak.fund_etf_category_sina
     # One provider call per run, no retries on throttling.
     f=fn()
     print('Returned rows:',len(f),'columns:',list(f.columns),flush=True)

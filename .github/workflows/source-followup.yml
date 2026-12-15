@@ -1,0 +1,46 @@
+name: Source follow-up
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/source-followup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  valuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: probe-bao
+          run-id: 49511816229
+          github-token: ${{ github.token }}
+          path: probe-data
+      - run: python report_bao_probe.py probe-data/probe.json valuation-probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valuation-probe
+          path: valuation-probe.json
+          retention-days: 3
+  sina-stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -u probe_sources.py sina-stock --out "$RUNNER_TEMP/probe.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-sina-stock-revised
+          path: ${{ runner.temp }}/probe.json
+          retention-days: 3
+          if-no-files-found: error
