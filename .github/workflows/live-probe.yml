@@ -1,0 +1,37 @@
+name: Public data integration probe
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -u update_market.py --out "$RUNNER_TEMP/market.json"
+      - run: |
+          python - <<'PY'
+          import json, os
+          from collections import Counter
+          from pathlib import Path
+          d=json.loads((Path(os.environ['RUNNER_TEMP'])/'market.json').read_text())
+          print('Data date:',d['fetched_date'])
+          print('Symbols:',Counter(r['kind'] for r in d['rows']))
+          print('Financial coverage:',sum(bool(r['financial']) for r in d['rows']))
+          print('Dividend coverage:',sum(bool(r['dividend_events']) for r in d['rows']))
+          print('Report periods:',len(d['covered_periods']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-probe
+          path: ${{ runner.temp }}/market.json
+          retention-days: 3
+          if-no-files-found: error
