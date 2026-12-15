@@ -17,7 +17,10 @@ def require(df, fields, min_rows=1):
 def call(fn, **kw):
     for i in range(3):
         try: return fn(**kw)
-        except Exception:
+        except Exception as exc:
+            # Respect explicit provider throttling; do not extend an IP block.
+            if exc.__class__.__name__ in ('Push2RateLimitError','RateLimitError') or getattr(getattr(exc,'response',None),'status_code',None)==429:
+                raise
             if i==2: raise
             time.sleep(2**i)
 

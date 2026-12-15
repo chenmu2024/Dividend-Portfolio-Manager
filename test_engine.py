@@ -1,6 +1,6 @@
 import datetime as dt, unittest, tempfile, json
 from pathlib import Path
-from update_market import snapshot, collect_dividends, publish
+from update_market import snapshot, collect_dividends, publish, call
 class Frame:
     def __init__(self,rows,fields=None):self.rows=rows;self.columns=fields or (rows[0].keys() if rows else [])
     def __len__(self):return len(self.rows)
@@ -32,6 +32,14 @@ class Tests(unittest.TestCase):
         a=Fake();a.stock_fhps_em=lambda date:Frame([])
         with self.assertRaises(ValueError):collect_dividends(a,dt.date(2026,12,15),[2025],0)
     def test_early_year(self):self.assertEqual(snapshot(Fake(),dt.date(2026,3,1),5,0)['financial_year'],2024)
+    def test_rate_limit_no_retry(self):
+        class Push2RateLimitError(Exception): pass
+        attempts=[]
+        def blocked():
+            attempts.append(1)
+            raise Push2RateLimitError('provider throttle')
+        with self.assertRaises(Push2RateLimitError):call(blocked)
+        self.assertEqual(len(attempts),1)
     def test_preserve_old(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/'market.json';old={'mode':'live','fetched_date':'2026-12-01','rows':[{}]*100};publish(p,old);before=p.read_bytes()
