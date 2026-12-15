@@ -29,6 +29,21 @@ class Tests(unittest.TestCase):
     def test_unexplained_drop(self):
         r=rows();r[10]['单位净值']=.95
         with self.assertRaises(ValueError):compute(r,{},ASOF)
+    def test_reviewed_split(self):
+        r=rows()
+        for x in r[10:]:x['单位净值']=.5
+        r[10]['日增长率']=-50
+        action={dt.date(2025,1,11):{'ratio':2,'post_nav':.5,'source':'fixture'}}
+        out=compute(r,{},ASOF,reviewed_splits=action)
+        self.assertEqual(len(out['reviewed_splits_applied']),1)
+        self.assertTrue(all(x['return']==0 for x in out['monthly']))
+    def test_reviewed_split_wrong_nav(self):
+        r=rows()
+        action={dt.date(2025,1,11):{'ratio':2,'post_nav':.5,'source':'fixture'}}
+        with self.assertRaises(ValueError):compute(r,{},ASOF,reviewed_splits=action)
+    def test_split_and_cash_conflict(self):
+        action={dt.date(2025,1,11):{'ratio':2,'post_nav':1.,'source':'fixture'}}
+        with self.assertRaises(ValueError):compute(rows(),{dt.date(2025,1,11):.1},ASOF,reviewed_splits=action)
     def test_split(self):
         with self.assertRaises(ValueError):compute(rows(),{},ASOF,True)
     def test_missing_growth(self):

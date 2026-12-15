@@ -1,8 +1,5 @@
 name: ETF NAV targeted follow-up
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/etf-nav-followup.yml']
   workflow_dispatch:
 permissions:
   contents: read

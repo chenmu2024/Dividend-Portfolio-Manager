@@ -46,8 +46,12 @@ def cash_events(rows,asof):
         if day in out:raise ValueError('Ambiguous cash event')
         out[day]=amount
     return out
-def compute(rows, events, asof, split_present=False):
+def compute(rows, events, asof, split_present=False, reviewed_splits=None):
     if split_present:raise ValueError('Share conversion requires separate adjustment')
+    reviewed_splits=reviewed_splits or {}
+    for day, action in reviewed_splits.items():
+        if not isinstance(day,dt.date) or not math.isfinite(action['ratio']) or action['ratio']<=0 or not action.get('source'):
+            raise ValueError('Invalid reviewed split')
     data={}
     for r in rows:
         day=iso(r['净值日期']);nav=num(r['单位净值']);growth=num(r['日增长率'])
@@ -56,17 +60,31 @@ def compute(rows, events, asof, split_present=False):
     dates=sorted(data)
     if len(dates)<250:raise ValueError('Insufficient NAV observations')
     if any(d not in data for d in events if dates[0]<d<=dates[-1]):raise ValueError('Dividend ex-date missing in NAV')
+    if any(d not in data for d in reviewed_splits if dates[0]<d<=dates[-1]):raise ValueError('Reviewed split date missing in NAV')
     # Reconcile published daily percent growth against cash-adjusted unit NAV.
     # Tolerance 0.12 percentage points for rounded NAV and growth.
-    wealth=1.; month_end={}; discrepancies=[]; max_gap=0
+    wealth=1.; month_end={}; discrepancies=[]; max_gap=0; applied=[]
     for i,d in enumerate(dates):
         nav,growth=data[d]
         if i:
             prior=dates[i-1];max_gap=max(max_gap,(d-prior).days)
-            expected=(nav+events.get(d,0))/data[prior][0]-1
-            if growth is None or growth<=-100 or abs(growth/100-expected)>.0012:
-                discrepancies.append(d.isoformat())
-            else:wealth*=1+growth/100
+            action=reviewed_splits.get(d)
+            if action:
+                # Avoid ambiguous dividend entitlement on the same day as a split.
+                if d in events:raise ValueError('Cash plus split on same date needs separate review')
+                if action.get('post_nav') is None or abs(nav-action['post_nav'])>0.000051:
+                    raise ValueError('Official split NAV not matched')
+                expected=nav*action['ratio']/data[prior][0]-1
+                # Split date return uses official ratio and matched post-split NAV.
+                # Provider growth can be inconsistent on this date.
+                if expected<=-1 or abs(expected)>.2:raise ValueError('Implausible adjusted split return')
+                wealth*=1+expected
+                applied.append({'date':d.isoformat(),'ratio':action['ratio'],'source':action['source']})
+            else:
+                expected=(nav+events.get(d,0))/data[prior][0]-1
+                if growth is None or growth<=-100 or abs(growth/100-expected)>.0012:
+                    discrepancies.append(d.isoformat())
+                else:wealth*=1+expected
         month_end[d.strftime('%Y-%m')]=(d,wealth)
     if discrepancies:raise ValueError(f'NAV/cash return mismatch on {len(discrepancies)} dates, first {discrepancies[:3]}')
     if max_gap>16:raise ValueError('NAV gap exceeds 16 days')
@@ -77,18 +95,32 @@ def compute(rows, events, asof, split_present=False):
     for (k0,d0,w0),(k,d,w) in zip(complete,complete[1:]):
         if d.year*12+d.month-(d0.year*12+d0.month)!=1:raise ValueError('Missing month')
         monthly.append({'month':k,'end_date':d.isoformat(),'return':w/w0-1})
-    return {'nav_count':len(dates),'first':dates[0].isoformat(),'last':dates[-1].isoformat(),'monthly':monthly,'cash_events':len(events),'max_gap_days':max_gap,'status':'provider_reconciled_proxy'}
+    return {'nav_count':len(dates),'first':dates[0].isoformat(),'last':dates[-1].isoformat(),'monthly':monthly,'cash_events':len(events),'max_gap_days':max_gap,'reviewed_splits_applied':applied,'status':'provider_reconciled_proxy'}
 def collect(ak,code,asof):
     # Explicit separate endpoints; no push2 quote requests.
     nav=ak.fund_open_fund_info_em(symbol=code,indicator='单位净值走势')
     print('NAV',code,len(nav),list(nav.columns),flush=True)
     dividends=ak.fund_open_fund_info_em(symbol=code,indicator='分红送配详情')
     print('DIVIDENDS',code,len(dividends),list(dividends.columns),flush=True)
-    splits=ak.fund_open_fund_info_em(symbol=code,indicator='拆分详情')
-    print('SPLITS',code,len(splits),list(splits.columns),flush=True)
-    # Empty table alone does not establish no corporate actions: use provider observation only.
     events=cash_events(records(dividends,['除息日']) if len(dividends) else [],asof)
-    result=compute(records(nav,['净值日期','单位净值','日增长率']),events,asof,len(splits)>0)
+    nav_rows=records(nav,['净值日期','单位净值','日增长率'])
+    registry=json.loads((Path(__file__).parent/'data'/'reviewed_etf_actions.json').read_text(encoding='utf-8'))
+    manual=registry['funds'].get(code)
+    if manual:
+        # Bounded research interval: initial listings/foldings before Dec 2018 excluded.
+        # Reviewed event evidence covers the last available complete month only.
+        cutoff=dt.date(2018,12,1)
+        last_complete=asof.replace(day=1)-dt.timedelta(days=1)
+        if last_complete>iso(registry['coverage_end']):raise ValueError('Reviewed corporate action evidence is stale')
+        nav_rows=[r for r in nav_rows if cutoff<=iso(r['净值日期'])<=last_complete]
+        events={d:v for d,v in events.items() if cutoff<=d<=last_complete}
+        actions={iso(x['date']):x for x in manual['events'] if cutoff<=iso(x['date'])<=last_complete}
+        result=compute(nav_rows,events,asof,reviewed_splits=actions)
+        result['action_evidence']=manual
+    else:
+        splits=ak.fund_open_fund_info_em(symbol=code,indicator='拆分详情')
+        print('SPLITS',code,len(splits),list(splits.columns),flush=True)
+        result=compute(nav_rows,events,asof,len(splits)>0)
     result['code']=code;return result
 def combined(funds,asof):
     ids=('512890','510300','511010')
@@ -103,7 +135,7 @@ def combined(funds,asof):
     rows=[{'month':m,'returns':{c:maps[c][m]['return'] for c in ids}} for m in keys]
     out=[]
     for name,weights in [('red',{'512890':1,'510300':0,'511010':0}),('70_30',{'512890':.7,'510300':0,'511010':.3}),('50_20_30',{'512890':.5,'510300':.2,'511010':.3}),('broad',{'512890':0,'510300':1,'511010':0})]:
-        r=backtest(dict(mode='verified',source='Provider daily growth reconciled with provider NAV and dividends, not independent verification',asof=asof.isoformat(),basis='total_return_nav',initial=1000000,monthly_contribution=0,weights=weights,rebalance='annual',returns=rows))
+        r=backtest(dict(mode='verified',source='Provider unit NAV/cash with daily growth check and reviewed split evidence; not independent full-history verification',asof=asof.isoformat(),basis='total_return_nav',initial=1000000,monthly_contribution=0,weights=weights,rebalance='annual',returns=rows))
         out.append({'name':name,**{k:r[k] for k in ('final_value','annualized_time_weighted_return','month_end_max_drawdown')}})
     return {'status':'provisional_provider_backtest','start':keys[0],'end':keys[-1],'months':len(keys),'results':out}
 def main():

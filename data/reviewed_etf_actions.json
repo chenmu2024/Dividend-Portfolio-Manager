@@ -1,0 +1,37 @@
+{
+  "reviewed_on": "2026-12-15",
+  "coverage_end": "2026-12-14",
+  "funds": {
+    "510300": {
+      "events": [
+        {
+          "date": "2012-05-11",
+          "ratio": 0.37094933,
+          "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-08-30/510300_20250830_9SZQ.pdf"
+        }
+      ],
+      "crosscheck": "https://fundf10.eastmoney.com/fhsp_510300.html"
+    },
+    "511010": {
+      "events": [
+        {
+          "date": "2013-03-05",
+          "ratio": 0.01,
+          "source": "https://q.fund.sohu.com/q/read.php?code=511010&id=4363311"
+        }
+      ],
+      "crosscheck": "https://fundf10.eastmoney.com/fhsp_511010.html"
+    },
+    "512890": {
+      "events": [
+        {
+          "date": "2021-10-22",
+          "ratio": 2,
+          "post_nav": 0.8002,
+          "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2021-10-25/512890_20211025_1_lJ5GeyLb.pdf"
+        }
+      ],
+      "crosscheck": "https://fundf10.eastmoney.com/fhsp_512890.html"
+    }
+  }
+}
