@@ -96,13 +96,26 @@ def compute(rows, events, asof, split_present=False, reviewed_splits=None):
         if d.year*12+d.month-(d0.year*12+d0.month)!=1:raise ValueError('Missing month')
         monthly.append({'month':k,'end_date':d.isoformat(),'return':w/w0-1})
     return {'nav_count':len(dates),'first':dates[0].isoformat(),'last':dates[-1].isoformat(),'monthly':monthly,'cash_events':len(events),'max_gap_days':max_gap,'reviewed_splits_applied':applied,'status':'provider_reconciled_proxy'}
+def reviewed_cash(registry,code,start,end):
+    if registry.get('schema')!=1 or registry.get('unit')!='CNY_per_fund_unit' or registry.get('status')!='crosschecked_public_lists_not_official_full_audit':
+        raise ValueError('Unknown cash evidence schema/unit')
+    if start<iso(registry['coverage_start']) or end>iso(registry['coverage_end']) or end<start:
+        raise ValueError('Cash evidence does not cover research window')
+    f=registry['funds'].get(code)
+    if not f or len(set(f['sources']))<2 or any(not u.startswith('https://') for u in f['sources']):
+        raise ValueError('Missing cash evidence sources')
+    events={}
+    for e in f['events']:
+        day=iso(e['ex_date']);amount=e['cash_per_unit']
+        if isinstance(amount,bool) or not isinstance(amount,(int,float)) or not math.isfinite(amount) or amount<=0 or day in events or not iso(registry['coverage_start'])<=day<=iso(registry['coverage_end']):
+            raise ValueError('Invalid/duplicate cash evidence')
+        events[day]=amount
+    return {day:v for day,v in events.items() if start<=day<=end}
+
 def collect(ak,code,asof):
     # Explicit separate endpoints; no push2 quote requests.
     nav=ak.fund_open_fund_info_em(symbol=code,indicator='单位净值走势')
     print('NAV',code,len(nav),list(nav.columns),flush=True)
-    dividends=ak.fund_open_fund_info_em(symbol=code,indicator='分红送配详情')
-    print('DIVIDENDS',code,len(dividends),list(dividends.columns),flush=True)
-    events=cash_events(records(dividends,['除息日']) if len(dividends) else [],asof)
     nav_rows=records(nav,['净值日期','单位净值','日增长率'])
     registry=json.loads((Path(__file__).parent/'data'/'reviewed_etf_actions.json').read_text(encoding='utf-8'))
     manual=registry['funds'].get(code)
@@ -113,11 +126,18 @@ def collect(ak,code,asof):
         last_complete=asof.replace(day=1)-dt.timedelta(days=1)
         if last_complete>iso(registry['coverage_end']):raise ValueError('Reviewed corporate action evidence is stale')
         nav_rows=[r for r in nav_rows if cutoff<=iso(r['净值日期'])<=last_complete]
-        events={d:v for d,v in events.items() if cutoff<=d<=last_complete}
+        cash_registry=json.loads((Path(__file__).parent/'data'/'reviewed_etf_cash.json').read_text(encoding='utf-8'))
+        events=reviewed_cash(cash_registry,code,cutoff,last_complete)
+        print('CACHED CASH EVIDENCE',code,len(events),flush=True)
         actions={iso(x['date']):x for x in manual['events'] if cutoff<=iso(x['date'])<=last_complete}
         result=compute(nav_rows,events,asof,reviewed_splits=actions)
         result['action_evidence']=manual
+        result['cash_evidence']=cash_registry['funds'][code]['sources']
+        result['cash_coverage_end']=cash_registry['coverage_end']
     else:
+        dividends=ak.fund_open_fund_info_em(symbol=code,indicator='分红送配详情')
+        print('DIVIDENDS',code,len(dividends),list(dividends.columns),flush=True)
+        events=cash_events(records(dividends,['除息日']) if len(dividends) else [],asof)
         splits=ak.fund_open_fund_info_em(symbol=code,indicator='拆分详情')
         print('SPLITS',code,len(splits),list(splits.columns),flush=True)
         result=compute(nav_rows,events,asof,len(splits)>0)
@@ -128,16 +148,16 @@ def combined(funds,asof):
     maps={c:{r['month']:r for r in funds[c]['monthly']} for c in ids}
     keys=sorted(set.intersection(*(set(m) for m in maps.values())))
     # Same valuation dates, and last complete month must be present.
-    if len(keys)<24 or keys[-1]!=(asof.replace(day=1)-dt.timedelta(days=1)).strftime('%Y-%m'):
+    if len(keys)!=95 or keys[0]!='2019-01' or keys[-1]!=(asof.replace(day=1)-dt.timedelta(days=1)).strftime('%Y-%m'):
         return {'status':'insufficient_aligned_months'}
-    if any(len({maps[c][m]['end_date'] for c in ids})!=1 for m in keys):
+    if any(len({maps[c][m]['end_date'] for c in ids})!=1 for m in keys) or any(maps[c][keys[-1]]['end_date']!='2026-11-30' for c in ids):
         return {'status':'different_month_end_dates'}
     rows=[{'month':m,'returns':{c:maps[c][m]['return'] for c in ids}} for m in keys]
     out=[]
-    for name,weights in [('red',{'512890':1,'510300':0,'511010':0}),('70_30',{'512890':.7,'510300':0,'511010':.3}),('50_20_30',{'512890':.5,'510300':.2,'511010':.3}),('broad',{'512890':0,'510300':1,'511010':0})]:
+    for name,weights in [('red',{'512890':1,'510300':0,'511010':0}),('70_30',{'512890':.7,'510300':0,'511010':.3}),('50_20_30',{'512890':.5,'510300':.2,'511010':.3}),('broad',{'512890':0,'510300':1,'511010':0}),('bond',{'512890':0,'510300':0,'511010':1}),('50_50',{'512890':.5,'510300':0,'511010':.5})]:
         r=backtest(dict(mode='verified',source='Provider unit NAV/cash with daily growth check and reviewed split evidence; not independent full-history verification',asof=asof.isoformat(),basis='total_return_nav',initial=1000000,monthly_contribution=0,weights=weights,rebalance='annual',returns=rows))
         out.append({'name':name,**{k:r[k] for k in ('final_value','annualized_time_weighted_return','month_end_max_drawdown')}})
-    return {'status':'provisional_provider_backtest','start':keys[0],'end':keys[-1],'months':len(keys),'results':out}
+    return {'status':'provisional_provider_backtest','cash_evidence':'crosschecked public listings, not independent official full audit','start':keys[0],'end':keys[-1],'months':len(keys),'results':out}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--codes',nargs='+',choices=CODES,default=list(CODES));a=p.parse_args()
     import akshare as ak
@@ -149,7 +169,7 @@ def main():
             print('ETF REVIEW',code,issues[code],flush=True)
             if exc.__class__.__name__ in ('RateLimitError','Push2RateLimitError') or getattr(getattr(exc,'response',None),'status_code',None)==429:break
         time.sleep(1)
-    result={'status':'probe_only','source':'AKShare Eastmoney fund NAV and action tables','fetched_date':asof.isoformat(),'funds':funds,'issues':issues,'backtest':combined(funds,asof)}
+    result={'status':'probe_only','source':'AKShare Eastmoney unit NAV, reviewed cash and share action evidence','fetched_date':asof.isoformat(),'funds':funds,'issues':issues,'backtest':combined(funds,asof)}
     a.out.write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8')
     # Log only coverage and derived aggregate metrics, never raw source history.
     print('ETF SUMMARY',json.dumps({'accepted':list(funds),'issues':issues,'backtest':result['backtest']},ensure_ascii=False,allow_nan=False),flush=True)

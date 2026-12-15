@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-from etf_nav_probe import cash_events,compute
+from etf_nav_probe import cash_events,compute,reviewed_cash
 ASOF=dt.date(2026,12,15)
 def rows():
     start=dt.date(2025,1,1)
@@ -44,6 +44,12 @@ class Tests(unittest.TestCase):
     def test_split_and_cash_conflict(self):
         action={dt.date(2025,1,11):{'ratio':2,'post_nav':1.,'source':'fixture'}}
         with self.assertRaises(ValueError):compute(rows(),{dt.date(2025,1,11):.1},ASOF,reviewed_splits=action)
+    def test_reviewed_cash(self):
+        d={'schema':1,'unit':'CNY_per_fund_unit','status':'crosschecked_public_lists_not_official_full_audit','coverage_start':'2025-01-01','coverage_end':'2025-12-31','funds':{'X':{'sources':['https://a.example','https://b.example'],'events':[{'ex_date':'2025-06-01','cash_per_unit':.1}]}}}
+        self.assertEqual(reviewed_cash(d,'X',dt.date(2025,1,1),dt.date(2025,12,31)),{dt.date(2025,6,1):.1})
+        with self.assertRaises(ValueError):reviewed_cash(d,'X',dt.date(2025,1,1),dt.date(2026,1,1))
+        d['funds']['X']['events']*=2
+        with self.assertRaises(ValueError):reviewed_cash(d,'X',dt.date(2025,1,1),dt.date(2025,12,31))
     def test_split(self):
         with self.assertRaises(ValueError):compute(rows(),{},ASOF,True)
     def test_missing_growth(self):

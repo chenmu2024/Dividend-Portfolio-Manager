@@ -6,6 +6,7 @@ on:
       - '*.py'
       - '*.js'
       - 'requirements.txt'
+      - 'data/reviewed_etf_*.json'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
     inputs:

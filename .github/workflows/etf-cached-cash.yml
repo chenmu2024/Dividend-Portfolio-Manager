@@ -1,0 +1,26 @@
+name: ETF cached cash research
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/etf-cached-cash.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_etf_nav_probe
+      - run: pip install -r requirements.txt
+      - run: python -u etf_nav_probe.py --codes 512890 510300 511010 --out "$RUNNER_TEMP/etf-probe.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private == true
+        with:
+          name: etf-probe
+          path: ${{ runner.temp }}/etf-probe.json
+          retention-days: 3
