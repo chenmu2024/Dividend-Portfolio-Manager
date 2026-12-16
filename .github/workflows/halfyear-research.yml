@@ -1,0 +1,23 @@
+name: Halfyear exposure research
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/halfyear-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [holdings_half_v72.py, industry_v72.py]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -u ${{ matrix.script }}
