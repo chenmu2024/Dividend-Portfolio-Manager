@@ -15,3 +15,13 @@ class Tests(unittest.TestCase):
     def test_weight(self):
         r=self.rows();r[0]['占净值比例']=100
         with self.assertRaises(ValueError):parse(r)
+
+    def test_rounded_zero(self):
+        r=self.rows();r[0]['占净值比例']=0
+        self.assertEqual(parse(r)[0]['weight'],0)
+    def test_missing_weight(self):
+        r=self.rows();r[0]['占净值比例']=float('nan')
+        with self.assertRaises(ValueError):parse(r)
+    def test_negative_weight(self):
+        r=self.rows();r[0]['占净值比例']=-1
+        with self.assertRaises(ValueError):parse(r)

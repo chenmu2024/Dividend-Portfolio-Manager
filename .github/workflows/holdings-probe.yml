@@ -2,7 +2,7 @@ name: Quarterly holdings probe
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/holdings-probe.yml']
+    paths: ['.github/workflows/holdings-probe.yml', 'holdings_probe_v68.py', 'test_holdings_probe_v68.py']
   workflow_dispatch:
 permissions:
   contents: read
