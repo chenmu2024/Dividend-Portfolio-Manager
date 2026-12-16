@@ -5,7 +5,7 @@ from cash_candidates_v60 import summarize
 D=json.loads((Path(__file__).parent/'data/cash_candidates_v60.json').read_text())
 class Tests(unittest.TestCase):
     def test_amounts(self):
-        r=summarize(D)['rows'][0]['annual']
+        r=next(r['annual'] for r in summarize(D)['rows'] if r['code']=='563020')
         self.assertEqual([x['cash_per_unit'] for x in r],[.042,.043,.048])
         self.assertFalse(r[-1]['complete_calendar_year'])
     def test_duplicate(self):
