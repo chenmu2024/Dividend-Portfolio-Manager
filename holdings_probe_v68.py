@@ -6,13 +6,13 @@ DATE='2026-09-30'
 def parse(rows):
     h=[];seen=set()
     for r in rows:
-        if str(r['季度']).strip()!='2026年3季度':continue
+        if str(r['季度']).strip() not in ('2026年3季度','2026年3季度股票投资明细'):continue
         code=str(r['股票代码']).strip().zfill(6)
         if not re.fullmatch(r'\d{6}',code) or code in seen:raise ValueError('Invalid or duplicate stock')
         w=float(str(r['占净值比例']).strip().rstrip('%'))/100
         if not math.isfinite(w) or not 0<w<=1:raise ValueError('Invalid weight')
         seen.add(code);h.append(dict(code=code,weight=w,industry='unknown'))
-    if len(h)<10 or sum(r['weight'] for r in h)>1:raise ValueError('Incomplete or invalid disclosure')
+    if len(h)<10 or sum(r['weight'] for r in h)>1:raise ValueError('Incomplete or invalid disclosure: '+str(len(h))+' rows; labels='+repr(sorted({str(r['季度']) for r in rows})))
     return h
 def main():
     import akshare as ak

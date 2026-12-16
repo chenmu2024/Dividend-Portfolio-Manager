@@ -16,4 +16,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_holdings_probe_v68
       - run: python -u holdings_probe_v68.py
