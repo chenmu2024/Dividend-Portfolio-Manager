@@ -47,3 +47,9 @@ Python 3.11+：安装 requirements.txt，运行 python update_market.py，再在
 
 ### 官方公告快照（本地核对）
 [两只 ETF 的来源清单和更新步骤](docs/official-etf-source-cache.md) 记录公告链接和必要事实。独立命令 `python settlement_source_cache.py validate` 不请求网络，也不改变上面的研究结果。公告快照缺项不等于零分红或零拆分。
+
+
+## 股息候选研究池（2026-12-17）
+用户提供的 [候选配置](data/research_universe.json) 补齐了 12 只股票与 7 只 ETF 的研究目录。标的身份、指数标签、税务说明、配置示例及筛选参考是原始研究口径，不视为最新独立核验、投资建议或正式买入名单。研究用的三态检查、历史估值分位和实验行情样本与既有 candidate_gate 独立运行；缺证一律待核，无法形成正式通过。样本使用 mode=sample，仅写入 market-sample.json，不覆盖或伪装为生产行情。新增新浪 JSONP 探针仅限手动实验，未完成真实接口验收，不启用定时监控或邮件。
+
+本地验证：`python -m unittest discover -v`（不需要私人历史净值快照；对应私有数据测试会明确跳过）。参见 [附件合并说明](ATTACHMENT-REVIEW.md) 和 [候选证据核验契约](candidate-gate.md)。

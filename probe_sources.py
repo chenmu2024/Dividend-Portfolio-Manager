@@ -83,10 +83,12 @@ def parse_sina_stock_jsonp(text):
         if c in seen:
             raise ValueError('Duplicate market symbol')
         seen.add(c)
-        name = str(row.get('name', '')).strip()
-        if not name or name.lower() == 'nan':
+        name = row.get('name')
+        if not isinstance(name, str) or not name.strip() or name.strip().lower() in ('nan', 'none', 'null'):
             raise ValueError('Missing name')
-        price = numeric(row.get('trade'))
+        name = name.strip()
+        trade = row.get('trade')
+        price = None if isinstance(trade, bool) else numeric(trade)
         records.append({'kind': 'stock', 'market': market, 'code': c, 'name': name,
                         'price': price if price and price > 0 else None})
     if len(records) < 3000 or sum(r['price'] is not None for r in records) < len(records) * .8:

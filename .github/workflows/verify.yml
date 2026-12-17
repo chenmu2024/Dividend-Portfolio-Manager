@@ -8,6 +8,12 @@ on:
       - 'requirements.txt'
       - 'data/reviewed_etf_*.json'
       - 'data/cash_candidates_v60.json'
+      - 'data/research_universe.json'
+      - 'data/official_etf_sources_v1*.json'
+      - 'data/settlement_research_snapshot.json'
+      - 'data/historical_research_snapshot_*.json'
+      - 'scripts/*.py'
+      - '.gitattributes'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
     inputs:
@@ -26,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_engine test_analytics_v5 test_probe_sources test_probe_financials test_local_probe_cache test_research_report test_etf_nav_probe test_strategy_v58 test_income_v59 test_cash_candidates_v60
+      - run: python -m unittest discover -v
       - run: node --check research_v4.js
       - run: node test_frontend.js
       - run: node test_special.js

@@ -22,6 +22,11 @@ class Boundary(unittest.TestCase):
         for invalid in (rows[:-1], [None]+rows[1:], rows[:-1]+[rows[0]]):
             with self.assertRaises(ValueError):
                 parse_sina_stock_jsonp(payload(invalid))
+        bad=copy.deepcopy(rows);bad[0]["name"]=None
+        with self.assertRaises(ValueError):parse_sina_stock_jsonp(payload(bad))
+        bad=copy.deepcopy(rows);bad[0]["trade"]=True
+        self.assertIsNone(parse_sina_stock_jsonp(payload(bad))[0]["price"])
+
     def test_non_consecutive_and_false_string(self):
         e=full_evidence()["stocks"]
         e["600900"].update(dividend_years=[2010,2012,2014,2016,2018],profit_positive="false")

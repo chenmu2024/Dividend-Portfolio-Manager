@@ -1,14 +1,11 @@
-# Attachment review — staging only (2026-12-17)
+# Attachment review — candidate research integration (2026-12-17)
 
-This branch contains the remaining proposed modules from the user's 10-file
-correction package, with containment fixes for unverified price data and
+The repository contains the remaining proposed modules from the user's 10-file
+correction package and the subsequent original candidate configuration, with containment fixes for unverified price data and
 research screening. It is not a replacement for the main application or
 candidate_gate.py, and must not feed order placement or opportunity alerts.
 
-- The original data/research_universe.json is missing. No candidate IDs,
-  portfolio weights, data facts or investment thresholds were invented to
-  reconstruct it. The original catalog tests cannot run until the actual
-  configuration is provided and verified.
+- The user supplied the original data/research_universe.json. It is a structurally validated, unverified research pool (12 stocks, 7 ETFs), not current verified prices, fund terms, tax advice, or an approved trading policy. No candidate facts or policy thresholds were invented to reconstruct it.
 - Sample snapshots now explicitly use mode=sample, never mode=live, and write
   to market-sample.json only. Collection date is not a verified trading session.
   This format is intentionally not a production browser import.
@@ -20,7 +17,4 @@ candidate_gate.py, and must not feed order placement or opportunity alerts.
   Provider access, response completeness, quote date and permitted usage must be
   independently checked before production. No auto-fetch, scheduling or email.
 - Local synthetic edge tests: python -m unittest -v test_attachment_safety test_probe_sources
-- After supplying the original catalog: validate research_universe, rerun
-  test_research_universe/test_screening_rules/test_update_market_sample, then
-  reconcile the existing candidate_gate evidence contract. No live signals
-  should be enabled before those checks.
+- The original catalog and all attachment regression tests are included in unittest discovery. The next production task is to build the independently verified per-candidate inputs for candidate_gate and validate live data; no live signals, scheduling or notices are enabled.

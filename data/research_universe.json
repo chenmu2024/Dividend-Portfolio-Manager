@@ -1,0 +1,127 @@
+{
+  "schema": "dpm-research-universe/1",
+  "reviewed_on": "2026-12-17",
+  "scope": "A 股长期收息研究池：红利 ETF ＋ 优质收息个股 ＋ 少量成长资产",
+  "status": "research_pool_unverified",
+  "disclaimer": "仅为研究对象，不是最终购买名单；尚未逐只核查最新财务数据、股息率及历史估值。不产生买入指令，不按股息率排序，不把研究筛选当作买入指令。",
+  "maintenance": "本文件是标的代码与分类的单一真值源。新增研究标的先改这里，再改探针脚本；探针专用、不属于研究池的代码必须登记在 probe_codes_outside_universe。校验：python -m unittest -v test_research_universe。",
+  "principles": [
+    "收息投资三条件依次是：分红可持续、买入估值合理、未来盈利能够保持或增长",
+    "不单纯购买股息率最高的股票，也不按股息率对研究池排序",
+    "股息率超过 8% 反而加强审查：确认是否存在盈利下降、一次性特别分红或股价大幅下跌",
+    "需要检查个股和 ETF 持仓重叠；跟踪同一指数的 ETF 无需为分散风险同时购买多只",
+    "指数股息率不等于 ETF 实际现金分红率，分红取决于基金合同及实际经营情况"
+  ],
+  "index_labels_note": "index 字段来自需求说明的口径，尚未与基金合同及指数编制方案独立核对。中证红利低波动指数于 2026-12-14 实施新版编制规则，调整了股利支付率与个股权重。",
+  "industries": [
+    {
+      "name": "银行",
+      "representative_stocks": ["工商银行", "农业银行", "建设银行"],
+      "income_advantage": "盈利规模大、分红连续性较好",
+      "primary_risk": "净息差下降、坏账"
+    },
+    {
+      "name": "电信运营商",
+      "representative_stocks": ["中国移动", "中国电信"],
+      "income_advantage": "经常性收入、现金流较强",
+      "primary_risk": "资本开支、行业竞争"
+    },
+    {
+      "name": "水电",
+      "representative_stocks": ["长江电力", "华能水电"],
+      "income_advantage": "优质长期经营资产",
+      "primary_risk": "来水波动、负债、估值"
+    },
+    {
+      "name": "核电",
+      "representative_stocks": ["中国核电", "中国广核"],
+      "income_advantage": "经营周期长、电力需求",
+      "primary_risk": "建设成本、资本开支"
+    },
+    {
+      "name": "煤炭",
+      "representative_stocks": ["中国神华", "陕西煤业"],
+      "income_advantage": "盈利较好时分红能力强",
+      "primary_risk": "煤价周期"
+    },
+    {
+      "name": "石油",
+      "representative_stocks": ["中国海油", "中国石油"],
+      "income_advantage": "现金流及资源优势",
+      "primary_risk": "国际油价周期"
+    },
+    {
+      "name": "高速公路",
+      "representative_stocks": ["宁沪高速", "粤高速A"],
+      "income_advantage": "成熟收费资产",
+      "primary_risk": "收费期限、车流量"
+    },
+    {
+      "name": "消费",
+      "representative_stocks": ["贵州茅台", "格力电器"],
+      "income_advantage": "品牌及盈利能力",
+      "primary_risk": "需求、竞争与估值"
+    }
+  ],
+  "etfs": [
+    {"code": "512890", "name": "华泰柏瑞红利低波ETF", "index": "中证红利低波动指数", "characteristic": "高股息、低波动", "repo_evidence": "extensive"},
+    {"code": "515100", "name": "景顺长城红利低波100ETF", "index": "红利低波100（100只成分股，相对分散）", "characteristic": "100只成分股，相对分散", "repo_evidence": "probe_only"},
+    {"code": "510880", "name": "华泰柏瑞红利ETF", "index": "上证红利策略", "characteristic": "传统上证红利策略", "repo_evidence": "probe_only"},
+    {"code": "515080", "name": "招商中证红利ETF", "index": "中证红利策略", "characteristic": "沪深市场高股息股票", "repo_evidence": "probe_only"},
+    {"code": "159525", "name": "富国红利低波ETF", "index": "中证红利低波动指数", "characteristic": "跟踪中证红利低波动指数", "repo_evidence": "none"},
+    {"code": "563020", "name": "易方达红利低波ETF", "index": "中证红利低波动指数", "characteristic": "跟踪中证红利低波动指数", "repo_evidence": "probe_only"},
+    {"code": "510300", "name": "华泰柏瑞沪深300ETF", "index": "沪深300指数", "characteristic": "兼顾长期资产增值", "repo_evidence": "extensive"}
+  ],
+  "duplicate_index_groups": [
+    {
+      "index": "中证红利低波动指数",
+      "codes": ["512890", "159525", "563020"],
+      "note": "跟踪同一个指数，没有必要为了分散风险而同时购买三只。"
+    }
+  ],
+  "stocks": [
+    {"code": "600941", "name": "中国移动", "industry": "电信运营商", "research_value": "经营现金流", "repo_evidence": "probe_only"},
+    {"code": "600900", "name": "长江电力", "industry": "水电", "research_value": "长期水电资产", "repo_evidence": "probe_only"},
+    {"code": "601398", "name": "工商银行", "industry": "银行", "research_value": "大型银行盈利与分红", "repo_evidence": "probe_only"},
+    {"code": "601939", "name": "建设银行", "industry": "银行", "research_value": "盈利规模及分红能力", "repo_evidence": "none"},
+    {"code": "601088", "name": "中国神华", "industry": "煤炭", "research_value": "煤电运一体化", "repo_evidence": "none"},
+    {"code": "600938", "name": "中国海油", "industry": "石油", "research_value": "资源储备及盈利能力", "repo_evidence": "none"},
+    {"code": "600377", "name": "宁沪高速", "industry": "高速公路", "research_value": "成熟高速公路资产", "repo_evidence": "none"},
+    {"code": "000429", "name": "粤高速A", "industry": "高速公路", "research_value": "收费公路现金流", "repo_evidence": "none"},
+    {"code": "000895", "name": "双汇发展", "industry": "消费", "research_value": "成熟消费品业务", "repo_evidence": "none"},
+    {"code": "000651", "name": "格力电器", "industry": "消费", "research_value": "盈利能力及现金分红", "repo_evidence": "none"},
+    {"code": "600519", "name": "贵州茅台", "industry": "消费", "research_value": "品牌壁垒及盈利质量", "repo_evidence": "none"},
+    {"code": "600025", "name": "华能水电", "industry": "水电", "research_value": "水电资产长期经营价值", "repo_evidence": "none"}
+  ],
+  "screening_criteria": [
+    {"metric": "连续现金分红", "reference": "至少5年，优先10年以上"},
+    {"metric": "股息率", "reference": "优先研究3%—6%"},
+    {"metric": "分红支付率", "reference": "一般企业30%—80%，结合行业判断"},
+    {"metric": "盈利能力", "reference": "长期盈利，避免持续恶化"},
+    {"metric": "经营现金流", "reference": "长期为正，能够支持分红"},
+    {"metric": "自由现金流", "reference": "尽量覆盖现金分红，金融企业另行分析"},
+    {"metric": "行业地位", "reference": "优先行业龙头"},
+    {"metric": "估值", "reference": "结合历史估值及未来盈利"},
+    {"metric": "商业模式", "reference": "简单、成熟、具备竞争壁垒"},
+    {"metric": "财务风险", "reference": "无明显偿债及持续经营风险"}
+  ],
+  "tax_policy": {
+    "applies_to": "适用差别化股息红利个人所得税政策的境内个人投资者直接持有上市公司股票",
+    "brackets": [
+      {"holding_period": "1个月以内（含）", "rate": "20%"},
+      {"holding_period": "超过1个月至1年（含）", "rate": "10%"},
+      {"holding_period": "超过1年", "rate": "暂免征收"}
+    ],
+    "note": "基金及其他投资渠道的税务处理需要分别判断；仓库现有台账与回测均未实现税率计算，税后到账金额由使用者手填。"
+  },
+  "allocation_example": {
+    "note": "假设家庭应急资金已另外准备；80%权益资产仍属风险较高的组合，具体比例取决于个人财务状况。",
+    "weights": {"红利低波ETF": 40, "优质收息个股": 20, "宽基指数ETF": 20, "国债及现金类资产": 20}
+  },
+  "probe_codes_outside_universe": [
+    {"code": "511010", "reason": "配置示例中的国债/现金类资产，也是现有 ETF 净值与结算验收探针；不属于 7 只红利 ETF 研究池。"},
+    {"code": "515450", "reason": "披露持仓探针专用（南方红利低波50ETF），未列入研究池。"},
+    {"code": "159399", "reason": "披露持仓探针专用，未列入研究池。"},
+    {"code": "600036", "reason": "research_report.py 的银行样本（招商银行），属证据覆盖样本，未列入 12 只第一批重点研究池。"}
+  ]
+}
