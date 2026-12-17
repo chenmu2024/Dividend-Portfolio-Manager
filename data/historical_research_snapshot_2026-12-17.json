@@ -1,0 +1,844 @@
+{
+  "schema": "dpm-historical-research/1",
+  "monthly": {
+    "run_url": "https://github.com/chenmu2024/Dividend-Portfolio-Manager/actions/runs/49520364824/job/152457951757",
+    "commit": "251cd7c0cae2f75f4ae785ef0f04ccedfdfcd85f",
+    "status": "published_provisional_run",
+    "report": {
+      "status": "provisional_strategy_research",
+      "start": "2019-01",
+      "end": "2026-11",
+      "months": 95,
+      "monthly_contribution": 5000,
+      "initial": 0,
+      "cash_flow": "month_start",
+      "fee_assumption": "0.1% each side, proportional only; no minimum commission, taxes, spread or execution slippage separately modeled",
+      "threshold": 0.05,
+      "source": "Provider NAV + reviewed historical cash and share actions; independent NAV audit outstanding",
+      "strategies": [
+        {
+          "allocation": "red",
+          "policy": "fixed",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 729012.7058659818,
+          "profit": 254012.70586598176,
+          "fees": 474.525474525474,
+          "buy_notional": 474525.47452547343,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.12142245733743873,
+          "month_end_max_drawdown": -0.11865143683734114,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0,
+            "512890": 1
+          }
+        },
+        {
+          "allocation": "red",
+          "policy": "gap",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 729012.7058659818,
+          "profit": 254012.70586598176,
+          "fees": 474.525474525474,
+          "buy_notional": 474525.47452547343,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.12142245733743873,
+          "month_end_max_drawdown": -0.11865143683734114,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0,
+            "512890": 1
+          }
+        },
+        {
+          "allocation": "red",
+          "policy": "annual",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 729012.7058659818,
+          "profit": 254012.70586598176,
+          "fees": 474.525474525474,
+          "buy_notional": 474525.47452547343,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.12142245733743873,
+          "month_end_max_drawdown": -0.11865143683734114,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0,
+            "512890": 1
+          }
+        },
+        {
+          "allocation": "red",
+          "policy": "monthly",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 729012.7058659816,
+          "profit": 254012.70586598164,
+          "fees": 474.52547452547395,
+          "buy_notional": 474525.47452547343,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.12142245733743895,
+          "month_end_max_drawdown": -0.11865143683734114,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0,
+            "512890": 1
+          }
+        },
+        {
+          "allocation": "red",
+          "policy": "threshold",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 729012.7058659818,
+          "profit": 254012.70586598176,
+          "fees": 474.525474525474,
+          "buy_notional": 474525.47452547343,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.12142245733743873,
+          "month_end_max_drawdown": -0.11865143683734114,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0,
+            "512890": 1
+          }
+        },
+        {
+          "allocation": "70_30",
+          "policy": "fixed",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 670224.730904404,
+          "profit": 195224.73090440396,
+          "fees": 474.52547452547424,
+          "buy_notional": 474525.4745254746,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.09600379218932398,
+          "month_end_max_drawdown": -0.08220164735922486,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.23860032228656253,
+            "512890": 0.7613996777134375
+          }
+        },
+        {
+          "allocation": "70_30",
+          "policy": "gap",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 665260.9835281904,
+          "profit": 190260.9835281904,
+          "fees": 474.52547452547435,
+          "buy_notional": 474525.474525474,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.09480303941799861,
+          "month_end_max_drawdown": -0.07619095559743905,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.2984712278794687,
+            "512890": 0.7015287721205313
+          }
+        },
+        {
+          "allocation": "70_30",
+          "policy": "annual",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 665303.4194505052,
+          "profit": 190303.41945050517,
+          "fees": 482.0262939850347,
+          "buy_notional": 478272.1338455243,
+          "sell_notional": 3754.160139510008,
+          "sell_rebalances": 3,
+          "annualized_time_weighted_return": 0.09481357470003404,
+          "month_end_max_drawdown": -0.07619095559743905,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.29847088850523235,
+            "512890": 0.7015291114947676
+          }
+        },
+        {
+          "allocation": "70_30",
+          "policy": "monthly",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 668107.8001617518,
+          "profit": 193107.8001617518,
+          "fees": 615.956840922311,
+          "buy_notional": 545170.4420406929,
+          "sell_notional": 70786.398881618,
+          "sell_rebalances": 28,
+          "annualized_time_weighted_return": 0.09558991537430139,
+          "month_end_max_drawdown": -0.07619095559743894,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.30079955637407363,
+            "512890": 0.6992004436259264
+          }
+        },
+        {
+          "allocation": "70_30",
+          "policy": "threshold",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 665260.9835281904,
+          "profit": 190260.9835281904,
+          "fees": 474.52547452547435,
+          "buy_notional": 474525.474525474,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.09480303941799861,
+          "month_end_max_drawdown": -0.07619095559743905,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.2984712278794687,
+            "512890": 0.7015287721205313
+          }
+        },
+        {
+          "allocation": "50_20_30",
+          "policy": "fixed",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 627936.8210283489,
+          "profit": 152936.82102834887,
+          "fees": 474.52547452547424,
+          "buy_notional": 474525.4745254735,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.08529352138141966,
+          "month_end_max_drawdown": -0.08258448755582204,
+          "ending_weights": {
+            "510300": 0.16484879980062406,
+            "511010": 0.2546686727755942,
+            "512890": 0.5804825274237818
+          }
+        },
+        {
+          "allocation": "50_20_30",
+          "policy": "gap",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 623677.9872864665,
+          "profit": 148677.98728646652,
+          "fees": 474.5254745254743,
+          "buy_notional": 474525.4745254738,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.08390699615764308,
+          "month_end_max_drawdown": -0.08363006735210465,
+          "ending_weights": {
+            "510300": 0.192776203715953,
+            "511010": 0.29713041561426357,
+            "512890": 0.5100933806697834
+          }
+        },
+        {
+          "allocation": "50_20_30",
+          "policy": "annual",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 624227.0847616226,
+          "profit": 149227.0847616226,
+          "fees": 502.9979121840656,
+          "buy_notional": 488747.4571359402,
+          "sell_notional": 14250.455048124997,
+          "sell_rebalances": 5,
+          "annualized_time_weighted_return": 0.0840287709497547,
+          "month_end_max_drawdown": -0.0836300590930189,
+          "ending_weights": {
+            "510300": 0.19069929992367793,
+            "511010": 0.29755886772819157,
+            "512890": 0.5117418323481304
+          }
+        },
+        {
+          "allocation": "50_20_30",
+          "policy": "monthly",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 628074.7639940692,
+          "profit": 153074.7639940692,
+          "fees": 747.2345581543437,
+          "buy_notional": 610743.6617980945,
+          "sell_notional": 136490.896356249,
+          "sell_rebalances": 53,
+          "annualized_time_weighted_return": 0.08509849595216279,
+          "month_end_max_drawdown": -0.08316597083288524,
+          "ending_weights": {
+            "510300": 0.20510884696716272,
+            "511010": 0.2987933105702998,
+            "512890": 0.49609784246253746
+          }
+        },
+        {
+          "allocation": "50_20_30",
+          "policy": "threshold",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 623677.9872864665,
+          "profit": 148677.98728646652,
+          "fees": 474.5254745254743,
+          "buy_notional": 474525.4745254738,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.08390699615764308,
+          "month_end_max_drawdown": -0.08363006735210465,
+          "ending_weights": {
+            "510300": 0.192776203715953,
+            "511010": 0.29713041561426357,
+            "512890": 0.5100933806697834
+          }
+        },
+        {
+          "allocation": "50_50",
+          "policy": "fixed",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 631032.747596683,
+          "profit": 156032.74759668298,
+          "fees": 474.52547452547424,
+          "buy_notional": 474525.47452547355,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.07795869797574406,
+          "month_end_max_drawdown": -0.058979647990277995,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.4223653933631338,
+            "512890": 0.5776346066368663
+          }
+        },
+        {
+          "allocation": "50_50",
+          "policy": "gap",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 625295.1899307685,
+          "profit": 150295.18993076845,
+          "fees": 474.5254745254742,
+          "buy_notional": 474525.4745254738,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.07650490690110745,
+          "month_end_max_drawdown": -0.05089080612515018,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.4958623045264794,
+            "512890": 0.5041376954735205
+          }
+        },
+        {
+          "allocation": "50_50",
+          "policy": "annual",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 625292.2526102638,
+          "profit": 150292.25261026376,
+          "fees": 477.15540789872824,
+          "buy_notional": 475839.1262454142,
+          "sell_notional": 1316.2816533136793,
+          "sell_rebalances": 2,
+          "annualized_time_weighted_return": 0.07650615390324544,
+          "month_end_max_drawdown": -0.05089080785033473,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.4958623236450094,
+            "512890": 0.5041376763549906
+          }
+        },
+        {
+          "allocation": "50_50",
+          "policy": "monthly",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 628189.7710547057,
+          "profit": 153189.77105470572,
+          "fees": 648.7626498476002,
+          "buy_notional": 561556.943598876,
+          "sell_notional": 87205.70624872428,
+          "sell_rebalances": 36,
+          "annualized_time_weighted_return": 0.07731286193670206,
+          "month_end_max_drawdown": -0.051004999559627895,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.5009511285587527,
+            "512890": 0.4990488714412473
+          }
+        },
+        {
+          "allocation": "50_50",
+          "policy": "threshold",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 625295.1899307685,
+          "profit": 150295.18993076845,
+          "fees": 474.5254745254742,
+          "buy_notional": 474525.4745254738,
+          "sell_notional": 0,
+          "sell_rebalances": 0,
+          "annualized_time_weighted_return": 0.07650490690110745,
+          "month_end_max_drawdown": -0.05089080612515018,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.4958623045264794,
+            "512890": 0.5041376954735205
+          }
+        }
+      ],
+      "cost_sensitivity_70_30_annual": [
+        {
+          "policy": "annual",
+          "fee_rate": 0,
+          "invested": 475000,
+          "final_value": 665978.3247597785,
+          "profit": 190978.32475977845,
+          "fees": 0,
+          "buy_notional": 478755.6983547036,
+          "sell_notional": 3755.698354703847,
+          "sell_rebalances": 3,
+          "annualized_time_weighted_return": 0.09547769105909176,
+          "month_end_max_drawdown": -0.07599963022007972,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.29847081179842605,
+            "512890": 0.701529188201574
+          }
+        },
+        {
+          "policy": "annual",
+          "fee_rate": 0.001,
+          "invested": 475000,
+          "final_value": 665303.4194505052,
+          "profit": 190303.41945050517,
+          "fees": 482.0262939850347,
+          "buy_notional": 478272.1338455243,
+          "sell_notional": 3754.160139510008,
+          "sell_rebalances": 3,
+          "annualized_time_weighted_return": 0.09481357470003404,
+          "month_end_max_drawdown": -0.07619095559743905,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.29847088850523235,
+            "512890": 0.7015291114947676
+          }
+        },
+        {
+          "policy": "annual",
+          "fee_rate": 0.003,
+          "invested": 475000,
+          "final_value": 663957.6695770235,
+          "profit": 188957.66957702348,
+          "fees": 1443.176993924143,
+          "buy_notional": 477307.91049039527,
+          "sell_notional": 3751.087484319476,
+          "sell_rebalances": 3,
+          "annualized_time_weighted_return": 0.09348720939266997,
+          "month_end_max_drawdown": -0.07657344786351261,
+          "ending_weights": {
+            "510300": 0,
+            "511010": 0.2984710417377688,
+            "512890": 0.7015289582622313
+          }
+        }
+      ]
+    }
+  },
+  "daily": {
+    "run_url": "https://github.com/chenmu2024/Dividend-Portfolio-Manager/actions/runs/49690859976/job/153063917561",
+    "commit": "cc14d6965e9c28bed4d10581ab9508f35e5caa80",
+    "status": "published_provisional_run",
+    "report": {
+      "status": "provisional_portfolio_daily",
+      "start": "2025-02-28",
+      "end": "2026-11-30",
+      "cases": {
+        "159399_0": {
+          "weights": {
+            "159399": 1
+          },
+          "reinvest": {
+            "total_return": -0.0000013589407747982563,
+            "max_drawdown": -0.2529078676874895,
+            "distributions_per_initial_capital": 0.05813417356030851,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.005227706846285374,
+            "max_drawdown": -0.24508404693942276,
+            "distributions_per_initial_capital": 0.05670051271740225,
+            "cash_retained": 0.05670051271740225
+          }
+        },
+        "159399_0.3": {
+          "weights": {
+            "159399": 0.7,
+            "511010": 0.3
+          },
+          "reinvest": {
+            "total_return": 0.01143835552816208,
+            "max_drawdown": -0.1858536815577323,
+            "distributions_per_initial_capital": 0.04958178111010583,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.014923371873194258,
+            "max_drawdown": -0.17991367127443247,
+            "distributions_per_initial_capital": 0.048478548669782524,
+            "cash_retained": 0.048478548669782524
+          }
+        },
+        "159399_0.5": {
+          "weights": {
+            "159399": 0.5,
+            "511010": 0.5
+          },
+          "reinvest": {
+            "total_return": 0.019064831840786667,
+            "max_drawdown": -0.13619818428308683,
+            "distributions_per_initial_capital": 0.04388018614330403,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.021387148557800106,
+            "max_drawdown": -0.13172472740146168,
+            "distributions_per_initial_capital": 0.042997239304702735,
+            "cash_retained": 0.042997239304702735
+          }
+        },
+        "510880_0": {
+          "weights": {
+            "510880": 1
+          },
+          "reinvest": {
+            "total_return": 0.17573508814905936,
+            "max_drawdown": -0.13972805202483018,
+            "distributions_per_initial_capital": 0.0475604483320584,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.17071872817374545,
+            "max_drawdown": -0.13406125921724343,
+            "distributions_per_initial_capital": 0.0475604483320584,
+            "cash_retained": 0.0475604483320584
+          }
+        },
+        "510880_0.3": {
+          "weights": {
+            "510880": 0.7,
+            "511010": 0.3
+          },
+          "reinvest": {
+            "total_return": 0.1344538684910459,
+            "max_drawdown": -0.0993521114887036,
+            "distributions_per_initial_capital": 0.04218017345033073,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.13076708680241622,
+            "max_drawdown": -0.09514750585386034,
+            "distributions_per_initial_capital": 0.04208050360004185,
+            "cash_retained": 0.04208050360004185
+          }
+        },
+        "510880_0.5": {
+          "weights": {
+            "510880": 0.5,
+            "511010": 0.5
+          },
+          "reinvest": {
+            "total_return": 0.10693305538570375,
+            "max_drawdown": -0.07048234304413492,
+            "distributions_per_initial_capital": 0.03859332352917896,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.10413265922153037,
+            "max_drawdown": -0.06737770199060678,
+            "distributions_per_initial_capital": 0.03842720711203081,
+            "cash_retained": 0.03842720711203081
+          }
+        },
+        "515080_0": {
+          "weights": {
+            "515080": 1
+          },
+          "reinvest": {
+            "total_return": 0.11697962946155616,
+            "max_drawdown": -0.144394380487744,
+            "distributions_per_initial_capital": 0.07963824870640351,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.11408450704225359,
+            "max_drawdown": -0.13738274994280497,
+            "distributions_per_initial_capital": 0.07712944332662641,
+            "cash_retained": 0.07712944332662641
+          }
+        },
+        "515080_0.3": {
+          "weights": {
+            "511010": 0.3,
+            "515080": 0.7
+          },
+          "reinvest": {
+            "total_return": 0.09332504740979397,
+            "max_drawdown": -0.10275184943027094,
+            "distributions_per_initial_capital": 0.06463463371237231,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.09112313201037181,
+            "max_drawdown": -0.09756617635158127,
+            "distributions_per_initial_capital": 0.06277880009623946,
+            "cash_retained": 0.06277880009623946
+          }
+        },
+        "515080_0.5": {
+          "weights": {
+            "511010": 0.5,
+            "515080": 0.5
+          },
+          "reinvest": {
+            "total_return": 0.07755532604195237,
+            "max_drawdown": -0.07297863990476439,
+            "distributions_per_initial_capital": 0.05463222371635152,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.0758155486557841,
+            "max_drawdown": -0.06915298150407811,
+            "distributions_per_initial_capital": 0.05321170460931482,
+            "cash_retained": 0.05321170460931482
+          }
+        },
+        "515100_0": {
+          "weights": {
+            "515100": 1
+          },
+          "reinvest": {
+            "total_return": 0.09605626252036448,
+            "max_drawdown": -0.13940805958136948,
+            "distributions_per_initial_capital": 0.07355406538139145,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.09471919530595141,
+            "max_drawdown": -0.13323048441838958,
+            "distributions_per_initial_capital": 0.07355406538139145,
+            "cash_retained": 0.07355406538139145
+          }
+        },
+        "515100_0.3": {
+          "weights": {
+            "511010": 0.3,
+            "515100": 0.7
+          },
+          "reinvest": {
+            "total_return": 0.07867869055095955,
+            "max_drawdown": -0.09639932240812565,
+            "distributions_per_initial_capital": 0.06037570538486387,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.07756741379496046,
+            "max_drawdown": -0.0920084350778736,
+            "distributions_per_initial_capital": 0.06027603553457499,
+            "cash_retained": 0.06027603553457499
+          }
+        },
+        "515100_0.5": {
+          "weights": {
+            "511010": 0.5,
+            "515100": 0.5
+          },
+          "reinvest": {
+            "total_return": 0.06709364257135642,
+            "max_drawdown": -0.06612646038008885,
+            "distributions_per_initial_capital": 0.05159013205384549,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.06613289278763324,
+            "max_drawdown": -0.06299254105982699,
+            "distributions_per_initial_capital": 0.05142401563669734,
+            "cash_retained": 0.05142401563669734
+          }
+        },
+        "515450_0": {
+          "weights": {
+            "515450": 1
+          },
+          "reinvest": {
+            "total_return": 0.17766786232576526,
+            "max_drawdown": -0.10362517099863211,
+            "distributions_per_initial_capital": 0.09365438781050417,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.170521278909592,
+            "max_drawdown": -0.09856864020819789,
+            "distributions_per_initial_capital": 0.0906256796925977,
+            "cash_retained": 0.0906256796925977
+          }
+        },
+        "515450_0.3": {
+          "weights": {
+            "511010": 0.3,
+            "515450": 0.7
+          },
+          "reinvest": {
+            "total_return": 0.13580681041473985,
+            "max_drawdown": -0.07164579750840894,
+            "distributions_per_initial_capital": 0.07444593108524278,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.13062887231750908,
+            "max_drawdown": -0.06802655694408433,
+            "distributions_per_initial_capital": 0.07222616555241936,
+            "cash_retained": 0.07222616555241936
+          }
+        },
+        "515450_0.5": {
+          "weights": {
+            "511010": 0.5,
+            "515450": 0.5
+          },
+          "reinvest": {
+            "total_return": 0.1078994424740567,
+            "max_drawdown": -0.04934271803064483,
+            "distributions_per_initial_capital": 0.061640293268401855,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.10403393458945343,
+            "max_drawdown": -0.046743191325125055,
+            "distributions_per_initial_capital": 0.059959822792300464,
+            "cash_retained": 0.059959822792300464
+          }
+        },
+        "563020_0": {
+          "weights": {
+            "563020": 1
+          },
+          "reinvest": {
+            "total_return": 0.15102338646806968,
+            "max_drawdown": -0.14298984823665917,
+            "distributions_per_initial_capital": 0.0716970347441946,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.14704066331481003,
+            "max_drawdown": -0.1368372663193379,
+            "distributions_per_initial_capital": 0.06968333774367116,
+            "cash_retained": 0.06968333774367116
+          }
+        },
+        "563020_0.3": {
+          "weights": {
+            "511010": 0.3,
+            "563020": 0.7
+          },
+          "reinvest": {
+            "total_return": 0.11715567731435317,
+            "max_drawdown": -0.09968786021166598,
+            "distributions_per_initial_capital": 0.05907578393882608,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.11419244140116147,
+            "max_drawdown": -0.0952335163065946,
+            "distributions_per_initial_capital": 0.05756652618817079,
+            "cash_retained": 0.05756652618817079
+          }
+        },
+        "563020_0.5": {
+          "weights": {
+            "511010": 0.5,
+            "563020": 0.5
+          },
+          "reinvest": {
+            "total_return": 0.0945772045452089,
+            "max_drawdown": -0.06894408269606389,
+            "distributions_per_initial_capital": 0.05066161673524707,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.09229362679206243,
+            "max_drawdown": -0.06572077898081741,
+            "distributions_per_initial_capital": 0.0494886518178372,
+            "cash_retained": 0.0494886518178372
+          }
+        },
+        "mixed_70_30": {
+          "weights": {
+            "511010": 0.3,
+            "515450": 0.49,
+            "563020": 0.21
+          },
+          "reinvest": {
+            "total_return": 0.130211470484624,
+            "max_drawdown": -0.07729696863257496,
+            "distributions_per_initial_capital": 0.06983488694131777,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.12569794304260484,
+            "max_drawdown": -0.0739243906848086,
+            "distributions_per_initial_capital": 0.06782827374314479,
+            "cash_retained": 0.06782827374314479
+          }
+        },
+        "broad_70_30": {
+          "weights": {
+            "510300": 0.7,
+            "511010": 0.3
+          },
+          "reinvest": {
+            "total_return": 0.08400661990766523,
+            "max_drawdown": -0.16260900735399486,
+            "distributions_per_initial_capital": 0.046442602769593284,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.08476696357881197,
+            "max_drawdown": -0.15581389298579273,
+            "distributions_per_initial_capital": 0.04585590045374261,
+            "cash_retained": 0.04585590045374261
+          }
+        },
+        "legacy_70_30": {
+          "weights": {
+            "511010": 0.3,
+            "512890": 0.7
+          },
+          "reinvest": {
+            "total_return": 0.11658813281739411,
+            "max_drawdown": -0.09719328736769373,
+            "distributions_per_initial_capital": 0.008887859617889859,
+            "cash_retained": 0
+          },
+          "retain": {
+            "total_return": 0.11641280311148416,
+            "max_drawdown": -0.09726666290484476,
+            "distributions_per_initial_capital": 0.008788189767600967,
+            "cash_retained": 0.008788189767600967
+          }
+        }
+      },
+      "issues": {}
+    }
+  }
+}

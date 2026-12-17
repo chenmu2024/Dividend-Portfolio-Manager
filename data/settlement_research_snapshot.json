@@ -1,0 +1,98 @@
+{
+  "schema": "dpm-settlement-research/1",
+  "model": "payout_date_self_reinvestment",
+  "reports": [
+    {
+      "id": "verified-1109",
+      "status": "verified_short_window",
+      "start": "2021-11-30",
+      "end": "2026-06-30",
+      "sessions": 1109,
+      "funds": [
+        "512890",
+        "511010"
+      ],
+      "initial_capital": "10000.00",
+      "allocation_policy": "initial_buy_and_hold",
+      "scenarios": [
+        {
+          "equity_weight": 50,
+          "keep_cash": {
+            "ending_value": "12862.82",
+            "max_drawdown_percent": "7.7028"
+          },
+          "self_reinvest": {
+            "ending_value": "12864.59",
+            "max_drawdown_percent": "7.6922"
+          }
+        },
+        {
+          "equity_weight": 70,
+          "keep_cash": {
+            "ending_value": "13421.74",
+            "max_drawdown_percent": "10.4798"
+          },
+          "self_reinvest": {
+            "ending_value": "13422.80",
+            "max_drawdown_percent": "10.4739"
+          }
+        }
+      ],
+      "evidence": {
+        "calculation": "fixed_published_summary",
+        "complete_five_year": false,
+        "gaps": [
+          "已核至 2026-06-30；不是五年区间。"
+        ],
+        "scope": "verified_short_window"
+      }
+    },
+    {
+      "id": "provisional-1212",
+      "status": "provisional",
+      "start": "2021-11-30",
+      "end": "2026-11-30",
+      "sessions": 1212,
+      "funds": [
+        "512890",
+        "511010"
+      ],
+      "initial_capital": "10000.00",
+      "allocation_policy": "initial_buy_and_hold",
+      "scenarios": [
+        {
+          "equity_weight": 50,
+          "keep_cash": {
+            "ending_value": "14102.59",
+            "max_drawdown_percent": "7.7028"
+          },
+          "self_reinvest": {
+            "ending_value": "14105.85",
+            "max_drawdown_percent": "7.6922"
+          }
+        },
+        {
+          "equity_weight": 70,
+          "keep_cash": {
+            "ending_value": "15114.68",
+            "max_drawdown_percent": "10.4798"
+          },
+          "self_reinvest": {
+            "ending_value": "15116.63",
+            "max_drawdown_percent": "10.4739"
+          }
+        }
+      ],
+      "evidence": {
+        "calculation": "fixed_published_summary",
+        "complete_five_year": false,
+        "gaps": [
+          "512890：下半年现金分配完整覆盖、10–11 月份额变动直接证明待补。",
+          "511010：10–11 月份额及完整分派覆盖尚待官方披露。",
+          "此文件只保存既有试算汇总，不含可现场重算的每日单位净值。"
+        ],
+        "scope": "provisional_five_year_window"
+      }
+    }
+  ]
+}
