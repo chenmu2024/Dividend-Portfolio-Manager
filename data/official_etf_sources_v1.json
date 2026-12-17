@@ -1,0 +1,104 @@
+{
+  "schema": "dpm-etf-official-source-metadata/1",
+  "revision": 1,
+  "reviewed_on": "2026-12-17",
+  "window": {
+    "start": "2021-11-30",
+    "end": "2026-11-30"
+  },
+  "funds": {
+    "511010": [
+      {
+        "id": "511010-cash-2025-09-23",
+        "kind": "cash_dividend",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-09-18/511010_20250918_FU3S.pdf",
+        "published_on": "2025-09-18",
+        "record_on": "2025-09-22",
+        "ex_on": "2025-09-23",
+        "pay_on": "2025-09-26",
+        "cny_per_unit": "1.45",
+        "fund_auto_reinvestment": false
+      },
+      {
+        "id": "511010-cash-2025-12-26",
+        "kind": "cash_dividend",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-12-23/511010_20251223_0M89.pdf",
+        "published_on": "2025-12-23",
+        "record_on": "2025-12-25",
+        "ex_on": "2025-12-26",
+        "pay_on": "2025-12-31",
+        "cny_per_unit": "0.6542",
+        "fund_auto_reinvestment": false
+      },
+      {
+        "id": "511010-cash-2026-03-25",
+        "kind": "cash_dividend",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-20/511010_20260320_Y87H.pdf",
+        "published_on": "2026-03-20",
+        "record_on": "2026-03-24",
+        "ex_on": "2026-03-25",
+        "pay_on": "2026-03-30",
+        "cny_per_unit": "0.5715",
+        "fund_auto_reinvestment": false
+      },
+      {
+        "id": "511010-cash-2026-06-25",
+        "kind": "cash_dividend",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-06-22/511010_20260622_0EYP.pdf",
+        "published_on": "2026-06-22",
+        "record_on": "2026-06-24",
+        "ex_on": "2026-06-25",
+        "pay_on": "2026-06-30",
+        "cny_per_unit": "0.8144",
+        "fund_auto_reinvestment": false
+      },
+      {
+        "id": "511010-cash-2026-09-18",
+        "kind": "cash_dividend",
+        "url": "https://st.gtfund.com//GSGG/2026/09/15/842733825427.PDF",
+        "published_on": "2026-09-15",
+        "record_on": "2026-09-17",
+        "ex_on": "2026-09-18",
+        "pay_on": "2026-09-23",
+        "cny_per_unit": "0.6204",
+        "fund_auto_reinvestment": false
+      },
+      {
+        "id": "511010-no-split-2026q3",
+        "kind": "no_share_split",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/511010_20261027_RYVD.pdf",
+        "published_on": "2026-10-27",
+        "from": "2026-07-01",
+        "through": "2026-09-30"
+      }
+    ],
+    "512890": [
+      {
+        "id": "512890-no-distribution-2023-to-2025",
+        "kind": "no_cash_dividend",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512890_20260331_5BME.pdf",
+        "published_on": "2026-03-31",
+        "from": "2023-01-01",
+        "through": "2025-12-31"
+      },
+      {
+        "id": "512890-no-split-2026q3",
+        "kind": "no_share_split",
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/512890_20261027_6M9S.pdf",
+        "published_on": "2026-10-27",
+        "from": "2026-07-01",
+        "through": "2026-09-30"
+      }
+    ]
+  },
+  "limitations": {
+    "official_event_coverage": "partial",
+    "nav_redistribution": "not_verified_no_data_included",
+    "gaps": [
+      "511010_cash_complete_through_cutoff",
+      "511010_splits_complete_through_cutoff",
+      "512890_cash_complete_through_cutoff",
+      "512890_splits_complete_through_cutoff"
+    ]
+  }
+}

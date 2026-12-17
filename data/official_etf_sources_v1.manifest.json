@@ -1,0 +1,21 @@
+{
+  "schema": "dpm-etf-official-source-manifest/1",
+  "payload_schema": "dpm-etf-official-source-metadata/1",
+  "revision": 1,
+  "reviewed_on": "2026-12-17",
+  "window": {
+    "start": "2021-11-30",
+    "end": "2026-11-30"
+  },
+  "funds": [
+    "511010",
+    "512890"
+  ],
+  "fact_counts": {
+    "511010": 6,
+    "512890": 2
+  },
+  "bytes": 3504,
+  "sha256": "e2763bacf59bcfe225d34bc9de419ec7422c646e844fb7165edf12f847c09f56",
+  "previous_sha256": null
+}

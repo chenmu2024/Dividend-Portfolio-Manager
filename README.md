@@ -43,3 +43,7 @@ Python 3.11+：安装 requirements.txt，运行 python update_market.py，再在
 - `python portfolio_daily_v74.py --settlement-replay-1109 PRIVATE_DIRECTORY` 只重算与校验值一致的已有输入快照，在本机运行；不接受未核日期或缺失净值，也没有 1,212 日正式回算开关。原始输入不随仓库分发。
 
 沪市预定交易日据上交所年度休市公告：[2022](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20211220_5663057.shtml)、[2023](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20221227_5714459.shtml)、[2024](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20231226_5733941.shtml)、[2025](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20241223_10767110.shtml)、[2026](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml)。2021 只使用 11 月 30 日至年末。预定交易日与每只基金的官方分红、份额及净值覆盖不是同一种证据。
+
+
+### 官方公告快照（本地核对）
+[两只 ETF 的来源清单和更新步骤](docs/official-etf-source-cache.md) 记录公告链接和必要事实。独立命令 `python settlement_source_cache.py validate` 不请求网络，也不改变上面的研究结果。公告快照缺项不等于零分红或零拆分。
