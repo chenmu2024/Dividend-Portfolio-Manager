@@ -45,6 +45,55 @@ def sina(kind):
     rows=normalize_sina(f,kind)
     return {'status':'probe_only','source':'AKShare/Sina','fetched_date':today().isoformat(),'quote_date_verified':False,'scope':kind,'rows':rows,'missing':['verified trading date','valuation','financials','dividends','holdings']}
 
+def sina_stocks_jsonp():
+    """Experimental A-share quotes through a Sina JSONP endpoint.
+
+    stock_zh_a_spot_sina's plain-HTTP count endpoint is blocked by the local
+    proxy. This uses the same public endpoint as fund_etf_category_sina with
+    node=hs_a. One provider call per run, no retries on throttling.
+    """
+    from akshare.utils import http
+    url = ("https://vip.stock.finance.sina.com.cn/quotes_service/api/jsonp.php/"
+           "IO.XSRV2.CallbackList['da_yPT46_Ll7K6WD']/Market_Center.getHQNodeDataSimple")
+    params = {'page': '1', 'num': '5000', 'sort': 'symbol', 'asc': '0',
+              'node': 'hs_a', '[object HTMLDivElement]': 'qvvne'}
+    response = http.get(url, params=params, timeout=40)
+    response.raise_for_status()
+    records = parse_sina_stock_jsonp(response.text)
+    return {'status': 'probe_only', 'source': 'AKShare/Sina getHQNodeDataSimple (hs_a)',
+            'fetched_date': today().isoformat(), 'quote_date_verified': False, 'scope': 'stock',
+            'rows': records, 'missing': ['verified trading date', 'valuation', 'financials', 'dividends', 'holdings']}
+
+
+def parse_sina_stock_jsonp(text):
+    start, end = text.find('(['), text.rfind(')')
+    if start < 0 or end <= start + 1:
+        raise ValueError('Unexpected Sina JSONP payload')
+    raw = json.loads(text[start + 1:end])
+    if not isinstance(raw, list):
+        raise ValueError('Unexpected Sina payload shape')
+    records, seen = [], set()
+    for row in raw:
+        if not isinstance(row, dict):
+            raise ValueError('Unexpected Sina row')
+        m = re.fullmatch(r'(?:(sh|sz|bj))?(\d{6})', str(row.get('symbol', '')).strip().lower())
+        if not m:
+            raise ValueError('Unexpected code format')
+        market, c = m.groups()
+        if c in seen:
+            raise ValueError('Duplicate market symbol')
+        seen.add(c)
+        name = str(row.get('name', '')).strip()
+        if not name or name.lower() == 'nan':
+            raise ValueError('Missing name')
+        price = numeric(row.get('trade'))
+        records.append({'kind': 'stock', 'market': market, 'code': c, 'name': name,
+                        'price': price if price and price > 0 else None})
+    if len(records) < 3000 or sum(r['price'] is not None for r in records) < len(records) * .8:
+        raise ValueError('Insufficient quote coverage')
+    return records
+
+
 def today(): return dt.datetime.now(ZoneInfo('Asia/Shanghai')).date()
 
 def bs_rows(rs, expected):
@@ -89,8 +138,10 @@ def bao():
     return {'status':'probe_only','source':'BaoStock unadjusted close, peTTM, pbMRQ','fetched_date':today().isoformat(),'scope':'five research stocks only','rows':output}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('source',choices=['sina-stock','sina-etf','bao']);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
-    result=bao() if a.source=='bao' else sina(a.source.split('-')[1])
+    p=argparse.ArgumentParser();p.add_argument('source',choices=['sina-stock','sina-stock-jsonp','sina-etf','bao']);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
+    if a.source=='bao': result=bao()
+    elif a.source=='sina-stock-jsonp': result=sina_stocks_jsonp()
+    else: result=sina(a.source.split('-')[1])
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(result,ensure_ascii=False,allow_nan=False),encoding='utf-8')
     print('PROBE SUCCESS:',a.source,'rows:',len(result['rows']),flush=True)

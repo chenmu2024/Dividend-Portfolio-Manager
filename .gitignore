@@ -9,3 +9,5 @@ portfolio-*.csv
 /.env
 .env.*
 special_fixture.json
+
+/data/market-sample.json
