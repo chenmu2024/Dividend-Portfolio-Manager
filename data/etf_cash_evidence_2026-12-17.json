@@ -1,0 +1,144 @@
+{
+  "schema": "dpm-etf-cash-research/1",
+  "asof": "2026-12-17",
+  "status": "research_evidence_only_not_buy_approved",
+  "scope": "First pass on existing seven ETF research candidates; annual cash distribution per unit as reported, not adjusted for share changes. 2026 is incomplete. No valuation, price or allocation approval.",
+  "funds": {
+    "159525": {
+      "source": "https://fundf10.eastmoney.com/fhsp_159525.html",
+      "research_state": "no cash history shown in secondary source; stale snapshot; official verification pending"
+    },
+    "510300": {
+      "research_state": "broad_market_separate; data page inconsistent; no cash conclusion",
+      "source": "https://fundf10.eastmoney.com/fhsp_510300.html"
+    },
+    "510880": {
+      "completed_annual_cash_cny_per_unit": {
+        "2020": 0.144,
+        "2021": 0.141,
+        "2022": 0.086,
+        "2023": 0.138,
+        "2024": 0.131,
+        "2025": 0.142
+      },
+      "complete_years_verified": 6,
+      "annual_sources": [
+        {
+          "years": [
+            2020,
+            2021,
+            2022
+          ],
+          "url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216289796.PDF#page=8"
+        },
+        {
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/510880_20260331_JVU4.pdf#page=8"
+        }
+      ],
+      "cash_2026_observed": 0.143,
+      "latest_event": {
+        "ex_date": "2026-01-21",
+        "pay_date": "2026-01-26",
+        "cash_per_unit": 0.143,
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-16/510880_20260116_DSHH.pdf#page=2"
+      },
+      "crosscheck": "2019-2026 amounts agree with existing repository and Sina history; historical share changes not fully normalized",
+      "secondary": "https://stock.finance.sina.com.cn/fundInfo/view/FundInfo_JJFH.php?symbol=510880",
+      "research_state": "annual_distribution_evidence_6_complete_years; valuation_and_quality_pending"
+    },
+    "512890": {
+      "completed_annual_cash_cny_per_unit": {
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "source": "https://www.9fzt.com/detail/fund_512890_2_10709958.html",
+      "source_type": "2025 annual report mirror section 3.3; official original link pending",
+      "secondary": "https://fundf10.eastmoney.com/fhsp_512890.html",
+      "research_state": "no cash distributions shown in sources; total_return_research_separate; no automatic rejection for other objectives"
+    },
+    "515080": {
+      "completed_annual_cash_cny_per_unit": {
+        "2020": 0.06,
+        "2021": 0.06,
+        "2022": 0.06,
+        "2023": 0.07,
+        "2024": 0.07,
+        "2025": 0.065
+      },
+      "complete_years_verified": 6,
+      "annual_sources": [
+        {
+          "years": [
+            2020,
+            2021,
+            2022
+          ],
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2023-03-30/515080_20230330_5ML2.pdf#page=9"
+        },
+        {
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/515080_20260331_1BVU.pdf#page=9"
+        }
+      ],
+      "cash_2026_observed": 0.05,
+      "observed_source": "https://fundf10.eastmoney.com/fhsp_515080.html",
+      "announced_not_paid": {
+        "announcement_date": "2026-12-16",
+        "record_date": "2026-12-18",
+        "ex_date": "2026-12-21",
+        "pay_date": "2026-12-24",
+        "cash_per_unit": 0.02,
+        "url": "https://cmfchina.com/web/fundnoticedetail/227862/index.html"
+      },
+      "research_state": "annual_distribution_evidence_6_complete_years; valuation_and_quality_pending"
+    },
+    "515100": {
+      "source": "https://fundf10.eastmoney.com/fhsp_515100.html",
+      "observed_cash_cny_per_unit": {
+        "2023": 0.437,
+        "2025": 0.1053
+      },
+      "future_announcement_secondary": {
+        "ex_date": "2026-12-22",
+        "pay_date": "2026-12-25",
+        "cash_per_unit": 0.0483,
+        "url": "https://fund.eastmoney.com/Company/f10/fhsp_80000251.html"
+      },
+      "research_state": "intermittent recorded distribution; official and share adjustment check pending"
+    },
+    "563020": {
+      "completed_annual_cash_cny_per_unit": {
+        "2024": 0.042,
+        "2025": 0.043
+      },
+      "complete_years_officially_verified": null,
+      "secondary_complete_years_observed": 2,
+      "cash_2026_observed": 0.048,
+      "observed_source": "https://fundf10.eastmoney.com/fhsp_563020.html",
+      "latest_event": {
+        "ex_date": "2026-12-09",
+        "pay_date": "2026-12-14",
+        "cash_per_unit": 0.012,
+        "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-04/563020_20261204_UX1D.pdf#page=1"
+      },
+      "research_state": "short_history_annual_reports_pending"
+    }
+  },
+  "limitations": [
+    "Cash distribution history not a guarantee of future cash flows or valuation.",
+    "No live exchange quote or historical PE/PB inspected; no signal.",
+    "Do not treat announced future cash as received.",
+    "No stock quality evaluation in this batch.",
+    "No changes to monitoring or backtest logic."
+  ]
+}
