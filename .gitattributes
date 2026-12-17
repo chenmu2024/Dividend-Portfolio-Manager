@@ -1,0 +1,4 @@
+# Verified public snapshots are pinned by byte size and SHA-256 in
+# data/*manifest.json. Any CRLF conversion changes the digest and makes
+# settlement_source_cache.validate reject the bundled snapshot.
+*.json text eol=lf

@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 portfolio-*.json
 portfolio-*.csv
+# Third-party quote data: local import only, do not publish raw market snapshots.
+/data/market.json
 /private/
 /.env
 .env.*

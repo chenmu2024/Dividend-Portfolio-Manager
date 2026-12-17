@@ -1,12 +1,20 @@
 """Real browser tests using synthetic data and ephemeral local server, never a brokerage."""
 import functools, http.server, json, threading, tempfile
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+try:
+    from playwright.sync_api import sync_playwright, expect
+except ImportError as exc:
+    # Installed only by .github/workflows/browser.yml. Keep unittest discover
+    # importable without silently skipping the standalone browser check.
+    sync_playwright = expect = None
+    BROWSER_IMPORT_ERROR = exc
 
 ROOT=Path(__file__).resolve().parent
 class Server(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 def main():
+    if sync_playwright is None:
+        raise SystemExit(f'playwright is required for browser acceptance: {BROWSER_IMPORT_ERROR}')
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Server,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
