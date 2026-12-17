@@ -1,0 +1,47 @@
+{
+  "schema": "candidate-gate/v1",
+  "as_of": "2026-12-01",
+  "candidate": {
+    "code": "000000",
+    "type": "etf",
+    "quote": {
+      "basis": "exchange_close_cny_per_share",
+      "value": "10",
+      "as_of": "2026-11-30",
+      "published_on": "2026-11-30",
+      "source_url": "https://example.invalid/synthetic-only",
+      "verification": "verified"
+    },
+    "dividend": {
+      "basis": "gross_cash_paid_per_share_trailing_12m",
+      "value": "0.5",
+      "as_of": "2026-11-30",
+      "published_on": "2026-11-30",
+      "source_url": "https://example.invalid/synthetic-only",
+      "verification": "verified",
+      "start": "2025-12-01",
+      "end": "2026-11-30",
+      "coverage_complete": true,
+      "only_implemented": true,
+      "same_share_basis": true,
+      "share_basis_as_of": "2026-11-30"
+    },
+    "etf_scale": {
+      "basis": "fund_net_assets_cny",
+      "value": "50000000",
+      "as_of": "2026-09-30",
+      "published_on": "2026-10-28",
+      "source_url": "https://example.invalid/synthetic-only",
+      "verification": "verified"
+    }
+  },
+  "policy": {
+    "max_quote_age_days": 3,
+    "max_dividend_age_days": 31,
+    "min_cash_paid_cny_per_share": "0.01",
+    "target_history_cash_yield": "0.05",
+    "max_etf_scale_age_days": 100,
+    "min_etf_scale_cny": "1000000"
+  },
+  "fixture_only": true
+}
